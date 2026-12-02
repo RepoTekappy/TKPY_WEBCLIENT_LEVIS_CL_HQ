@@ -1,0 +1,13 @@
+<div class="row">
+  <div class="col-xs-12">
+    <resource-lookup title="$ctrl.title" grid-name="'customerlist'" end-point="'/api/common/customerlist'" append-filter="$ctrl.gridFilter" append-cols="'fullname,active,fromcentrals'" append-header="$ctrl.header" disable-operators="$ctrl.customer.useCentrals" on-search-column-selection="$ctrl.prepareColumns" after-search="$ctrl.afterSearch" show-active="true" filter-required="true" central-filters="$ctrl.customer.useCentrals" sort="'lastname,asc'" grid-settings="$ctrl.gridOptions">
+    </resource-lookup>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12">
+    <action-button-bar action-bar="$ctrl.buttonBar"></action-button-bar>
+  </div>
+</div>
+
+

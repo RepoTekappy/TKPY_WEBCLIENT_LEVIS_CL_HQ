@@ -1,0 +1,5 @@
+<div class="row">
+    <div class="col-xs-6 cm-strong" data-translate="4714">Adjusted Cost</div>
+    <div ng-if="adjMemo.canSeeCost" class="col-xs-6 text-right">{{adjMemo.memo.totadjextcost||0 | currency}}</div>
+    <div ng-if="!adjMemo.canSeeCost" class="col-xs-6 text-right">********</div>
+</div>

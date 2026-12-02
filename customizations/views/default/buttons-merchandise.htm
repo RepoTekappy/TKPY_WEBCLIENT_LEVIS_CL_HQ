@@ -1,0 +1,52 @@
+<div ng-if="contentReady">
+    <div class="row form-group">
+        <div class="col-xs-3">
+            <inven-access-button></inven-access-button>
+        </div>
+        <div class="col-xs-3">
+            <pi-button></pi-button>
+        </div>
+        <div class="col-xs-3">
+            <vendor-access-button layout="2"></vendor-access-button>
+        </div>
+        <!--<div class="col-xs-3">
+            <department-access-button layout="2"></department-access-button>
+        </div>-->
+    </div>
+    <div class="row form-group">
+     <!--
+		<div class="col-xs-3">
+            <am-button-new adj-memo-type="'cost'"></am-button-new>
+        </div>
+        <div class="col-xs-3">
+            <am-button-new adj-memo-type="'price'"></am-button-new>
+        </div>
+		<div class="col-xs-3">
+            <am-button-new adj-memo-type="'qty'"></am-button-new>
+        </div>
+		-->
+		
+		<div class="col-xs-3">
+			<button ng-controller="ARPISAjusteRecepcion" event-name="ARPISAjusteRecepcionEvent" id="ARPISAjusteRecepcionID"
+				tabindex="1" type="button" class="btn img-btn btn-primary btn-icon btn-lg btn-block ng-scope"
+				 ng-click="navegarAjusteRecepcion()">
+				 <table class="table table-responsive table-condensed">
+					<tbody>
+						<tr>
+							<td class="text-left"><img ng-src="/images/pos/pos_new_48.png" align="center" alt="Ajuste Recepción" src="/images/pos/pos_new_48.png"></td>
+							<td class="text-left ng-scope ng-binding">Ajuste Recepción</td>
+						</tr>
+					</tbody>
+				</table>
+			</button>
+		 </div>				
+        <div class="col-xs-3">
+            <am-button-lookup></am-button-lookup>
+        </div>
+    </div>
+    <!--<div class="row form-group">
+        <div class="col-xs-3">
+          <pm-access-button></pm-access-button>
+        </div>
+    </div>-->
+</div>

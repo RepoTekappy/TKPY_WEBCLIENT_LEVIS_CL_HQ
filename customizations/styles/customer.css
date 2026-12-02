@@ -1,0 +1,17 @@
+/* Store custom CSS in this file to prevent overwriting changes with software updates */
+/* NO MOVER EL IMPORT - DEBE ESTAR PRIMERO EN EL ARCHIVO */
+@import url("../customizations/styles/formDialogStyle.css");
+
+/*Fondo*/
+
+/*Logo*/
+.logo
+{
+display: block;
+-moz-box-sizing: border-box;
+box-sizing: border-box;
+/*background: url(/images/Logo.png) no-repeat;*/
+width: 72px;
+height: 80px;
+padding-left: 255px;
+}

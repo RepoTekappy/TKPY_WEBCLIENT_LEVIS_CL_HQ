@@ -1,0 +1,32 @@
+<uib-accordion close-others="true">
+  <div uib-accordion-group class="panel-default" ng-init="status.open[0] = true;" is-open="status.open[0]">
+    <uib-accordion-heading>
+      <span data-translate="1522">Details</span> <i class="pull-right glyphicon" ng-class="{'glyphicon-chevron-down': status.open[0], 'glyphicon-chevron-right': !status.open[0]}"></i>
+    </uib-accordion-heading>
+    <customer-portrait-main></customer-portrait-main>
+  </div>
+  <div uib-accordion-group class="panel-default" ng-init="status.open[1] = false;" is-open="status.open[1]">
+    <uib-accordion-heading>
+      <span data-translate="4598">Contact Information</span> <i class="pull-right glyphicon" ng-class="{'glyphicon-chevron-down': status.open[1], 'glyphicon-chevron-right': !status.open[1]}"></i>
+    </uib-accordion-heading>
+    <customer-contact></customer-contact>
+  </div>
+  <div uib-accordion-group class="panel-default" ng-init="status.open[2] = false;" is-open="status.open[2]">
+    <uib-accordion-heading>
+      <span data-translate="6593">Payment Data</span> <i class="pull-right glyphicon" ng-class="{'glyphicon-chevron-down': status.open[2], 'glyphicon-chevron-right': !status.open[2]}"></i>
+    </uib-accordion-heading>
+    <customer-payment></customer-payment>
+  </div>
+  <div uib-accordion-group class="panel-default" ng-init="status.open[3] = false;" is-open="status.open[3]">
+    <uib-accordion-heading>
+      <span data-translate="3078">Statistics</span> <i class="pull-right glyphicon" ng-class="{'glyphicon-chevron-down': status.open[3], 'glyphicon-chevron-right': !status.open[3]}"></i>
+    </uib-accordion-heading>
+    <customer-statistics></customer-statistics>
+  </div>
+  <div uib-accordion-group class="panel-default" ng-init="status.open[4] = false;" is-open="status.open[4]">
+    <uib-accordion-heading>
+      <span data-translate="1096">User Defined Fields</span> <i class="pull-right glyphicon" ng-class="{'glyphicon-chevron-down': status.open[4], 'glyphicon-chevron-right': !status.open[4]}"></i>
+    </uib-accordion-heading>
+    <customer-udf></customer-udf>
+  </div>
+</uib-accordion>

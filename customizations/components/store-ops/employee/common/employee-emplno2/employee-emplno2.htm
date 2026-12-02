@@ -1,0 +1,22 @@
+<label class="control-label" data-translate="6707">Employee Code 2</label>
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+<input type="text" min="1" max="999999"
+       class="form-control"
+       ng-model="$ctrl.service.active.emplno2"
+       name="emplno2"
+       ng-pattern="/^\d{1,6}$/"
+       ng-maxlength="6"
+	   maxlength="6"
+       required
+       placeholder="Ingrese hasta 6 dígitos" />
+<span ng-show="formEmpleados.emplno2.$error.pattern">
+  Solo se permiten entre 1 y 6 dígitos.
+</span>

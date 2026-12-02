@@ -1,0 +1,2 @@
+Version 1.0 (18/08/2025)
+Version inicial para Prism2.X en Chile

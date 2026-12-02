@@ -1,0 +1,45 @@
+
+
+<div class="modal-header">
+  <h3>{{modalOptions.headerText}}</h3>
+</div>
+<div class="modal-body"   ng-controller="ItemReturnIRSCtrl" >
+  <p>{{modalOptions.bodyText1}}</p>
+  <table cellpadding=1 cellspacin=1 border=0  with="100%">
+      <tr>
+          <td style='background-color:black;color:white' width="40%" >Folio</td>
+          <td style='background-color:black;color:white'  width="60%">Tipo Documento</td>
+      </tr>
+      <tr>
+        <td><input type="text"  ng-model="FolioFactOrg" id="FolioFactOrg"/></td>
+        <td>
+          <select style="height:30px;padding:0px;" ng-model="TipoDocOrig" id="TipoDocOrig" class="form-control ng-pristine ng-untouched ng-valid ng-not-empty">
+            <option label="33 FACTURA ELECT" value="F">33 FACTURA ELECT</option>
+            <option label="39 BOLETA ELECT" value="B" selected="selected">39 BOLETA ELECT</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td><font color="red">{{modalOptions.errorValidacion}}</td>
+        <td align="right"><button type="button" class="btn btn-primary" data-ng-click="modalOptions.buscar(FolioFactOrg,TipoDocOrig);">Buscar</button></td>
+      </tr>
+      <tr>
+        <td colspan="2" ng-bind-html="formattedMessage">
+          <div id="textboxIRS-container">
+			
+			
+            {{modalOptions.ItemsIRS}}
+          </div>
+        </td>
+      </tr>
+  </table>
+  
+    
+   
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn" 
+          data-ng-click="modalOptions.close()">{{modalOptions.closeButtonText}}</button>
+  <button class="btn btn-primary" 
+          data-ng-click="modalOptions.ok();">{{modalOptions.actionButtonText}}</button>
+</div>

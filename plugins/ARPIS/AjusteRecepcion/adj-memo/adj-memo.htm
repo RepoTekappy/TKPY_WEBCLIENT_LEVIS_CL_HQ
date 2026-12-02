@@ -1,0 +1,269 @@
+<ng-form>
+   <div class="row" >
+        <div class="col-xs-12">
+            <div class="panel panel-default">
+				<div class="panel-heading">
+					<div class="row">
+						<div class="col-xs-4">
+							<div class="row">
+								<h3>Ajuste Recepción</h3>
+							</div>
+							<div class="row">
+								<div class="row top-margin">
+									<div class="col-xs-4 text-left">
+										<label class="control-label" >Tipo de Memo</label>
+									</div>
+									<div class="col-xs-8">
+										<span>Cantidad</span>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="row top-margin">
+									<div class="col-xs-4 text-left">
+										<label class="control-label" >Num. Memo</label>
+									</div>
+									<div class="col-xs-8">
+										<span >{{v_adjno}}</span>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-xs-4">
+							<div class="row">
+								<div class="row top-margin">
+									<div class="col-xs-4 text-left">
+										<label class="control-label" >Estado del Memo</label>
+									</div>
+									<div class="col-xs-8">
+										<span>{{v_memoStatus}}</span>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="row top-margin">
+									<div>
+										<div class="col-xs-4 text-left">
+											<label class="control-label" >Fuente del Memo</label>
+										</div>
+										<div class="col-xs-8">
+											<span>{{v_memoSource}}</span>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-xs-4">
+							<div class="row">
+								<div class="row top-margin">
+									<div class="col-xs-4">
+										<label class="control-label" >Fecha de Creación</label>
+									</div>
+									<div class="col-xs-8">
+										<input type="button" id="amCreatedDate" class="form-control" value="{{v_createddatetime}}">
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="row top-margin">
+									<div class="col-xs-4">
+										<label class="control-label" >Última Fecha Edición</label>
+									</div>
+									<div class="col-xs-8">
+										<input type="button" id="amLastEditDate" class="form-control" value="{{v_modifieddatetime}}">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="panel-body">
+					<div class="row">
+						<div class="col-xs-12">
+							<div class="row form-group">
+								<div class="col-xs-3">
+									<div>
+										<label class="control-label">Tienda</label><br>
+										<select ng-disabled="true"  ng-model="v_storesid" class="form-control" ng-options="x.sid as x.store_name for x in v_storeList">
+											<option style="display:none" >Seleccione</option>
+										</select>
+									</div>
+								</div>
+								<div class="col-xs-3">
+									<div>
+										<label class="control-label">Asociado</label><br>
+										<select ng-disabled="true"  ng-model="v_employeesid" class="form-control" ng-options="x.sid as x.name for x in v_employeeList">
+											<option >Seleccione</option>
+										</select>
+									</div>
+								</div>
+								<div class="col-xs-3">
+									<div>
+										<label class="control-label">Motivo</label><br>
+										<select id="amReasonSid" ng-disabled="(modoOperacion !== 'Nuevo')"  ng-model="v_reasonsid" class="form-control" ng-options="x.sid as x.name for x in v_reasonList" ng-change="cambiaMotivo()">
+											<option >Seleccione</option>
+										</select>
+									</div>
+								</div>
+								
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-12">
+							<div class="row form-group">
+							<!--
+								<div class="col-xs-3" id="div_tienda_destino" >
+										<div class="ng-scope">
+											<label class="control-label ng-scope">Destino</label><br>
+											<select id="tienda_destino" class="form-control ng-pristine ng-valid ng-scope ng-not-empty ng-touched">
+												<option label="AN1-BODEGA DE ANALISIS" value="string:641658039000164871">AN1-BODEGA DE ANALISIS</option>
+											</select>
+										</div>
+								</div>
+								-->
+								<div class="col-xs-3"  id="div_asn_referencia" style="display:none;">
+									<div class="ng-scope">
+										<label class="control-label ng-scope">ASN Referencia</label><br>
+										<input type="text" id="asn_referencia" ng-disabled="(modoOperacion !== 'Nuevo')" maxlength="50" ng-model="v_asn_referencia"  ng-change="cambioASN();" class="form-control">
+									</div>
+								</div>
+								<!--
+								<div class="col-xs-3"  id="div_nombre_funcionario" >
+									<div class="ng-scope">
+										<label class="control-label ng-scope">Nombre Funcionario</label><br>
+										<input type="text" id="nombre_funcionario" maxlength="50" class="form-control ng-pristine ng-valid ng-empty ng-valid-maxlength ng-touched">
+									</div>
+								</div>
+								-->
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<div class="row">
+							<div class="col-xs-5">
+								<div class="row top-margin">
+									<div class="row"autofocus="autofocus">
+										<div>
+											<input type="text" ng-disabled="disableSearch" id="itemLookup" class="form-control ng-pristine ng-untouched ng-valid" ng-model="searchStr" bar-code="" ng-keydown="listenScannerInput($event)" placeholder="{{ '1415' | translate }}">
+											<span style="display: none; height: 0px; width:0px">
+												<button class="btn btn-default" id="itemSearchButton" ng-click="searchGo()" type="button">
+													<span class="glyphicon glyphicon-search" aria-hidden="false"/>
+												</button>
+											</span>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="col-xs-7">
+								&nbsp;&nbsp;&nbsp;
+								<!--
+								<button ng-disabled="false" type="button" class="btn btn-info" ng-click="memoDetailsAdj();">
+									<span data-translate="4713" class="ng-scope">Detalles del memo</span>
+								</button>
+								-->
+								<button type="button" ng-disabled="(gridApi.selection.getSelectedRows().length !== 1)" class="btn btn-info" id="boton_eliminar"  ng-click="removeMemoItemAdj();">
+									<span data-translate="767" class="ng-scope">Eliminar Artículo</span>
+								</button>
+								<!--
+								<button type="button" ng-disabled="(gridApi.selection.getSelectedRows().length !== 1)" class="btn btn-info" ng-click="itemDetails()">
+									<span data-translate="765" class="ng-scope">Detalles del Artículo</span>
+								</button>
+								-->
+							</div>
+						</div>
+					</div>
+					<div class="panel-body">
+						<div class="row">
+							<div class="col-xs-12">
+								<div class="am-items-list">
+									<div class="row">
+										
+										
+										<div  class="grid slips-item-grid ui-grid ng-scope ng-isolate-scope grid1688075924338" ui-grid-resize-columns="" ui-grid-selection="" ui-grid-edit="" ui-grid="gridOptions" external-scopes="gridHandlers">
+
+										</div>
+										
+										
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					
+					
+					
+					<div class="panel-footer">
+							<div class="row">
+								<div class="col-xs-12">
+									<div class="row" style="width:99.8%;">
+										<div class="row">
+											<div class="col-xs-4">
+												<div class="well well-sm slip-items-summary">
+													<ul class="list-group-nopad">
+														<li class="list-group-item">
+															<div class="row">
+																<div class="col-xs-6 cm-strong">Cantidad Ajustada</div>
+																<div class="col-xs-6 text-right ng-binding">{{cantidadAjuste}}</div>
+															</div>
+														</li>
+													</ul>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+					</div>
+					
+					
+				</div>
+
+
+		  
+        </div>
+    </div>
+    <div class="row">
+        <div class="btn-group btn-group-lg btn-group-justified text-center" id="rpButtons">
+			<div class="btn-group">
+				<button  data-permission="adjmemoscreateqtymemo"   data-permission-disabled="adjMemo.saving" class="btn btn-default" ng-click="nuevoAjusteRecepcion();">
+					<span>Nuevo</span>
+				</button>
+			</div>
+			<div class="btn-group" ng-if="(modoOperacion === 'Nuevo')">
+				<button  data-permission="adjmemoscreateqtymemo"   ng-disabled="(gridApi.grid.rows.length == 0 || bloqueaBotonNuevo) " data-permission-disabled="adjMemo.saving" class="btn btn-default" ng-click="guardarAjusteRecepcion();">
+					<span>Guardar</span>
+				</button>
+			</div>
+			<div class="btn-group" ng-if="(modoOperacion === 'Edicion')">
+				<button  data-permission="adjmemoscreateqtymemo"   ng-disabled="(gridApi.grid.rows.length == 0 || bloqueaBotonNuevo) " data-permission-disabled="adjMemo.saving" class="btn btn-default" ng-click="actualizarAjusteRecepcion();">
+					<span>Actualizar</span>
+				</button>
+			</div>
+			<div class="btn-group" ng-if="(modoOperacion === 'Edicion')">
+				<button  data-permission="adjmemosupdatememo"  ng-disabled="((gridApi.grid.rows.length == 0 || bloqueaBotonAprobar) && (modoOperacion !== 'Edicion'))" data-permission-disabled="adjMemo.saving" class="btn btn-default" ng-click="AprobarAjusteRecepcion();">
+					<span>Aprobar</span>
+				</button>
+			</div>
+			<div class="btn-group">
+				<div class="text-right">
+					<rp-button class="ng-isolate-scope">
+						<button id="mainRProButton" ng-click="btn.open()" tabindex="1000" type="button" class="btn btn-default" data-container="body">
+						<img ng-src="/images/RPLogoReversedTrans88x40.png" height="40px" width="88px" src="/images/RPLogoReversedTrans88x40.png">
+						</button>
+					</rp-button>
+				</div>
+			</div>
+		</div>
+    </div>
+    <prism-ajax-loader loader-title="loader.title" loader-message="loader.message" ng-if="loader.status"></prism-ajax-loader>
+</ng-form>

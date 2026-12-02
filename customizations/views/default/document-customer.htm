@@ -1,0 +1,370 @@
+<ng-form name="customer_lookup">
+  <div id="mysearchCustomerVC" ng-controller="ValidarClienteCtrl">
+    <div class="row text-center"
+      ng-if="!modalSearch && (preferences.themes_and_layouts_default_pos_layout==='pos-transaction-partial.htm')">
+      <span ng-if="ctype==='st'" data-translate="1377">Ship to Customer</span>
+      <span ng-if="ctype==='bt'" data-translate="1376">Bill to Customer</span>
+    </div>
+
+    <div class="row" ng-if="(!document.st_cuid&&ctype==='st')||stOverride" id="st_customer">
+      <div class="col-xs-2">
+        <rp-dropdown data-button-option="shipping"></rp-dropdown>
+      </div>
+      <div class="col-xs-8">
+        <div class="row" ng-repeat="filter in searchFields"
+          ng-if="searchType.toLowerCase()===filter.field.toLowerCase()">
+          <div class="col-xs-12"
+            ng-if="['full_name', 'cust_id', 'customer_id'].indexOf(filter.field.toLowerCase()) === -1">
+            <input type="text" onfocus="this.select()" autocomplete="off" ng-disabled="customerLookup"
+              dl-enter-key="buildQueryVC()" ng-click="cancelSearch('shipping')" ng-required="true"
+              placeholder="{{ filter.name | translate }}" ng-model="form.searchFilter" class="form-control col-xs-10">
+          </div>
+          <div class="col-xs-12"
+            ng-if="filter.field.toLowerCase() === 'cust_id'||filter.field.toLowerCase() === 'customer_id'">
+            <input type="text"   onfocus="this.select()" autocomplete="off" ng-disabled="customerLookup"
+              dl-enter-key="buildQueryVC()" ng-click="cancelSearch('shipping')" ng-required="true" numberonly
+              placeholder="{{ '750' | translate }}" ng-model="form.customer_id" class="form-control" numberonly
+              min="-2147483648" max="2147483647">
+          </div>
+          <div ng-if="filter.field.toLowerCase() === 'full_name'">
+            <div class="col-xs-6">
+              <input type="text"   onfocus="this.select()" autocomplete="off" ng-disabled="customerLookup"
+                dl-enter-key="buildQueryVC()" ng-click="cancelSearch('docsearch')" ng-required="checkNames()"
+                placeholder="{{ '637' | translate }}" ng-model="form.first_name" class="form-control">
+            </div>
+            <div class="col-xs-6">
+              <input type="text"   onfocus="this.select()" autocomplete="off" ng-disabled="customerLookup"
+                dl-enter-key="buildQueryVC()" ng-click="cancelSearch('docsearch')" ng-required="checkNames()"
+                placeholder="{{ '636' | translate }}" ng-model="form.last_name" class="form-control">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-2 text-right">
+        <button type="button" id="shippingCustomerLookupSearch" event-name="shippingCustomerLookupSearch"
+          class="btn inline-block btn-info" ng-disabled="customer_lookup.$invalid" ng-click="buildQueryVC()"><span
+            class="glyphicon glyphicon-search"></span></button>
+      </div>
+    </div>
+
+    <div class="row" ng-if="!document.bt_cuid&&ctype==='bt'">
+
+      <div class="col-xs-2">
+        <rp-dropdown data-button-option="normal" ng-disabled="customerLookup"></rp-dropdown>
+      </div>
+      <div class="col-xs-8">
+        <div class="row" ng-repeat="filter in searchFields"
+          ng-if="searchType.toLowerCase()===filter.field.toLowerCase()">
+          <div class="col-xs-12"
+            ng-if="['full_name', 'cust_id','customer_id'].indexOf(filter.field.toLowerCase()) === -1">
+            <input
+              ng-if="filter.field.toLowerCase().indexOf('udf')===-1||!udfService.customerUdfs[filter.field.toLowerCase()].options.length===0||!udfService.customerUdfs[filter.field.toLowerCase()].options.length"
+              type="text" onfocus="this.select()" autocomplete="off" ng-disabled="customerLookup"
+              dl-enter-key="buildQueryVC()" ng-click="cancelSearch('shipping')" ng-required="true" id="inputSearch"
+              name="inputSearch" placeholder="{{ filter.name | translate }}" ng-model="form.searchFilter"
+              class="form-control">
+            <customer-udf-search
+              ng-if="filter.field.toLowerCase().indexOf('udf')!==-1&&udfService.customerUdfs[filter.field.toLowerCase()].options.length>0">
+            </customer-udf-search>
+          </div>
+          <div class="col-xs-12"
+            ng-if="filter.field.toLowerCase() === 'cust_id'||filter.field.toLowerCase() === 'customer_id'">
+            <input type="text" onfocus="this.select()" autocomplete="off" ng-disabled="customerLookup"
+              dl-enter-key="buildQueryVC()" ng-click="cancelSearch('shipping')" ng-required="true" numberonly
+              min="-2147483648" max="2147483647" placeholder="{{ '750' | translate }}" ng-model="form.customer_id"
+              class="form-control">
+          </div>
+          <div ng-if="filter.field.toLowerCase() === 'full_name'">
+            <div class="col-xs-6">
+              <input type="text" onfocus="this.select()" autocomplete="off" ng-disabled="customerLookup"
+                dl-enter-key="buildQueryVC()" ng-click="cancelSearch('docsearch')" ng-required="checkNames()"
+                placeholder="{{ '637' | translate }}" ng-model="form.first_name" class="form-control">
+            </div>
+            <div class="col-xs-6">
+              <input type="text" onfocus="this.select()" autocomplete="off" ng-disabled="customerLookup"
+                dl-enter-key="buildQueryVC()" ng-click="cancelSearch('docsearch')" ng-required="checkNames()"
+                placeholder="{{ '636' | translate }}" ng-model="form.last_name" class="form-control">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-2 text-right">
+        <button class="btn inline-block btn-info" id="customerLookupSearch" event-name="customerLookupSearch"
+          type="button" ng-disabled="customer_lookup.$invalid||customerLookup" ng-click="buildQueryVC($event)"><span
+            class="glyphicon glyphicon-search"></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="row" ng-if="document.bt_cuid&&ctype==='bt'">
+    <div class="col-xs-12">
+      <input type="text" onfocus="this.select()" ng-disabled="customerLookup" class="form-control" readonly="true"
+        value="{{displayName}}">
+    </div>
+  </div>
+  <div class="row" ng-show="!modalSearch"
+    ng-if="(document.st_first_name!==''||document.st_last_name!==''||document.st_primary_phone_no!=='')&&ctype==='st'&&!shippingCustomerLookup">
+    <div class="col-xs-9">
+      <input type="text" onfocus="this.select()" ng-disabled="customerLookup" class="form-control" readonly="true"
+        value="{{document.st_first_name}} {{document.st_last_name}}">
+    </div>
+    <div class="col-xs-3">
+      <button event-name="posItemDetailShippingAddressLookup" tabindex="14" type="button" class="btn btn-info"
+        id="shippingAddressLookupButton" data-permission="EditFormerPOSCustomer" data-collect-permission="undefined"
+        data-permission-disabled="form.viewMode || item.kit_flag == 5 || shippingCustomerLookup"
+        data-apply-permission-when="[{permission:'EditFormerPOSCustomer', condition:document.status === 4}]"
+        ng-click="shippingAddress()"><span data-translate="1392">Shipping Address</span></button>
+    </div>
+  </div>
+  <div class="row" ng-if="!docSearch">
+    <div class="col-xs-4">
+      <label class="control-label">
+        <input type="radio" id="filterBy1" value="AND (customer_active,eq,true)" name="status"
+          ng-model="form.customerStatus">
+        <span data-translate="586">Active</span>
+      </label>
+    </div>
+    <div class="col-xs-4">
+      <label class="control-label">
+        <input type="radio" id="filterBy2" value="AND (customer_active,eq,false)" name="status"
+          ng-model="form.customerStatus">
+        <span data-translate="2916">Inactive</span>
+      </label>
+    </div>
+    <div class="col-xs-4">
+      <label class="control-label">
+        <input type="radio" id="filterBy3" value="undefined" name="status" ng-model="form.customerStatus">
+        <span data-translate="1143">All</span>
+      </label>
+    </div>
+  </div>
+  <div class="row" ng-if="!docSearch">
+    <div class="col-xs-12 text-right">
+      <button class="btn btn-info" id="resetSearchButton" event-name="customerSearchResetSearchButton"
+        ng-click="init();" type="button"><span data-translate="614">Reset</span></button>
+    </div>
+  </div>
+  <div id="ValidarClienteForm" style="display:none" ng-controller="ValidarClienteCtrl">
+    <form class="form-container" id="frmValidaCliente" name="frmValidaCliente">
+      <h1>Registrar Cliente</h1>
+
+      <div class="form-group">
+        <div class="container-fluid">
+          <div class="row">
+            <br />
+			<div class="col-xs-4" style="text-align:right">
+              <p class="form-control-static"  style="margin-top: 5px;">
+                <span><strong>RUT: </strong></span>
+              </p>
+            </div>
+            <div class="col-xs-8">
+              <input tabindex="1" type="text" style="margin-top: 5px;height: 30px;" id="info1" name="info1" class="form-control" placeholder="RUT" required  readonly />
+            </div>
+			
+			<br />
+            <div class="col-xs-4" style="text-align:right">
+              <p class="form-control-static" style="margin-top: 5px;">
+                <span><strong>Nombres(*): </strong></span>
+              </p>
+            </div>
+            <div class="col-xs-8">
+              <input tabindex="2" type="text" style="margin-top: 5px;height: 30px;" id="nombre1" autocomplete="off"
+                name="nombre1" class="form-control" placeholder="nombre" required />
+            </div>
+			
+            <br />
+            <div class="col-xs-4" style="text-align:right">
+              <p class="form-control-static" style="margin-top: 5px;">
+                <span><strong>Apellidos(*): </strong></span>
+              </p>
+            </div>
+            <div class="col-xs-8">
+              <input tabindex="3" style="margin-top: 5px;height: 30px;" type="text" id="apellido" name="apellido"
+                class="form-control" placeholder="apellido" required />
+            </div>
+			
+			<br />
+            <div class="col-xs-4" style="text-align:right">
+              <p class="form-control-static" style="margin-top: 5px;">
+                <span><strong>Correo(*): </strong></span>
+              </p>
+            </div>
+            <div class="col-xs-8">
+              <input tabindex="4" style="margin-top: 5px;height: 30px;" type="email" id="correo" name="correo"
+                placeholder="correo" class="form-control"
+                pattern="^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$" />
+            </div> 
+			
+			<br />
+            <div class="col-xs-4" style="text-align:right">
+              <p class="form-control-static" style="margin-top: 5px;">
+                <span><strong>Teléfono: </strong></span>
+              </p>
+            </div>
+            <div class="col-xs-8">
+              <input tabindex="5" style="margin-top: 5px;height: 30px;" type="text" id="telefono" name="telefono"
+                placeholder="Telefono" class="form-control" 
+				pattern="^([0-9][ -]*){9}"/>
+            </div>	
+			
+            <br />
+			<div class="col-xs-4" style="text-align:right">
+              <p class="form-control-static" style="margin-top: 5px;">
+                <span><strong>Giro(*): </strong></span>
+              </p>
+            </div>
+            <div class="col-xs-8">
+              <input tabindex="6" style="margin-top: 5px;height: 30px;" type="text" id="notas" name="notas"
+                placeholder="Giro" class="form-control" />
+            </div> 
+			
+			<br />
+			<div class="col-xs-4" style="text-align:right">
+              <p class="form-control-static" style="margin-top: 5px;">
+                <span><strong>Buscar Dir.(*): </strong></span>
+              </p>
+            </div>
+            <div class="col-xs-8">
+              <input tabindex="7" style="margin-top: 5px;height: 30px;" type="text" id="dir_autocomplete" name="dir_autocomplete"
+                placeholder="Buscar Dirección" class="form-control" />
+            </div>
+			
+			
+			<br />
+			<div class="col-xs-4" style="text-align:right">
+              <p class="form-control-static" style="margin-top: 5px;">
+                <span><strong>Dirección(*): </strong></span>
+              </p>
+            </div>
+            <div class="col-xs-8">
+              <input tabindex="8" style="margin-top: 5px;height: 30px;" type="text" id="direccion" name="direccion"
+                placeholder="Dirección" class="form-control" readonly />
+            </div>
+			
+			
+			
+			<br />
+            <div class="col-xs-4" style="text-align:right">
+              <p class="form-control-static" style="margin-top: 5px;">
+                <span><strong>Número(*): </strong></span>
+              </p>
+            </div>
+            <div class="col-xs-8">
+              <input tabindex="9" style="margin-top: 5px;height: 30px;" type="text" id="numero" name="numero"
+                placeholder="número" class="form-control" readonly />
+            </div>
+			
+			
+			<br />
+            <div class="col-xs-4" style="text-align:right">
+              <p class="form-control-static" style="margin-top: 5px;">
+                <span><strong>Piso/Depto/Casa: </strong></span>
+              </p>
+            </div>
+            <div class="col-xs-8">
+              <input tabindex="10" style="margin-top: 5px;height: 30px;" type="text" id="depto" name="depto"
+                placeholder="depto" class="form-control" />
+            </div>
+			
+			
+			
+			<br />
+            <div class="col-xs-4" style="text-align:right">
+              <p class="form-control-static" style="margin-top: 5px;">
+                <span><strong>Código Postal: </strong></span>
+              </p>
+            </div>
+            <div class="col-xs-8">
+              <input tabindex="11" style="margin-top: 5px;height: 30px;" type="text" id="cod_postal" name="cod_postal"
+                placeholder="Código Postal" class="form-control" />
+            </div>
+			
+			
+			
+			<br />
+			<div class="col-xs-4" style="text-align:right">
+              <p class="form-control-static" style="margin-top: 5px;">
+                <span><strong>Comuna(*): </strong></span>
+              </p>
+            </div>
+            <div class="col-xs-8">
+              <input tabindex="12" style="margin-top: 5px;height: 30px;" type="text" id="comuna" name="comuna"
+                placeholder="comuna" class="form-control" readonly />
+            </div>
+			
+			<br />
+			<div class="col-xs-4" style="text-align:right">
+              <p class="form-control-static" style="margin-top: 5px;">
+                <span><strong>Ciudad(*): </strong></span>
+              </p>
+            </div>
+            <div class="col-xs-8">
+              <input tabindex="13" style="margin-top: 5px;height: 30px;" type="text" id="ciudad" name="ciudad"
+                placeholder="ciudad" class="form-control" readonly />
+            </div>
+			
+			
+			<br />
+			<div class="col-xs-4" style="text-align:right">
+              <p class="form-control-static">
+                <span><strong>Región: </strong></span>
+              </p>
+            </div>
+            <div class="col-xs-8">
+              <input tabindex="14" style="margin-top: 5px;height: 30px;" type="text" id="region" name="region"
+                placeholder="región" class="form-control" readonly />
+            </div>
+            
+			
+			
+			<br />
+            <div class="col-xs-4" style="text-align:right">
+              <p class="form-control-static" style="margin-top: 5px;">
+                <span><strong>Fecha Nacimiento: </strong></span>
+              </p>
+            </div>
+            <div class="col-xs-8">
+				<input tabindex="15" style="margin-top: 5px;height: 30px;" type="date" id="fec_nacimiento" name="fec_nacimiento"
+					placeholder="fec_nacimiento" class="form-control" />
+            </div>
+            
+            <br />
+            <div class="col-xs-4" style="text-align:right">
+              <p class="form-control-static">
+                <span><strong>Sexo: </strong></span>
+              </p>
+            </div>
+            <div class="col-xs-8">
+              <select tabindex="16" class="form-control" style="margin-top: 5px;height: 40px;" id="sexo" name="sexo"
+                placeholder="Genero">
+                <option selected value="No informado">No informado</option>
+				<option value="Femenino">Femenino</option>
+                <option value="Masculino">Masculino</option>
+              </select>
+            </div>
+			
+            <br />
+            <div class="col-xs-4" style="text-align:right">
+              <p class="form-control-static">
+                <span><strong>Estado Civil: </strong></span>
+              </p>
+            </div>
+            <div class="col-xs-8">
+              <select tabindex="17" class="form-control" style="margin-top: 5px;height: 40px;" id="estadoCivil" name="estadoCivil" 
+			  placeholder="Estado Civil">
+                <option selected value="No informado">No informado</option>
+                <option value="Soltero/a">Soltero/a</option>
+                <option value="Casado/a">Casado/a</option>
+				<option value="Viudo/a">Viudo/a</option>
+				<option value="Diviorciado/a">Diviorciado/a</option>
+              </select>
+            </div>
+            <br />
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-success btn-block" ng-click="GuardarCliente($event)">Guardar</button>
+      <button type="button" class="btn btn-default btn-block"
+        onclick="formDialog.closeForm('ValidarClienteForm'); inputSearch.disabled=false; inputSearch.focus();inputSearch.value = '';nombre1.value = ''; apellido.value = ''; direccion.value = ''; correo.value = ''; telefono.value = ''; comuna.value = ''; ciudad.value = ''; notas.value = ''; dir_autocomplete.value = '';">Cancelar</button>
+    </form>
+  </div>
+</ng-form>

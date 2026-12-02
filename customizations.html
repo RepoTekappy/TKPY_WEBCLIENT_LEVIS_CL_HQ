@@ -1,0 +1,97 @@
+<!-- Variables Golabes de Parametrizacion VyV
+estas configuracion aplicara para todos los equipos que apunten a este webclient
+ -->
+<script>
+  //Configuracion de API direcciones de google
+  var vyv_utiliza_api_dir_google = false;
+  //Configuracion de carga ventas historicas
+  var vyv_api_rest_php = "http://10.81.206.17:8000/api-vyv";
+  var vyv_tienda_main_inyecccion_venta = "0";
+</script>
+
+<!-- Add/Remove Comments to Enable/Disabled Cayan/Genius EFT Plugin -->
+ <script type="text/javascript" src="/plugins/sample/cayan/EFT-Cayan-Config.js?version=1.4.3"></script>
+ <script type="text/javascript" src="/plugins/sample/cayan/EFT-Cayan-Device-Controller.js?version=1.4.3"></script>
+ <script type="text/javascript" src="/plugins/sample/cayan/EFT-Cayan-Gift-Controller.js?version=1.4.3"></script>
+ <script type="text/javascript" src="/plugins/sample/cayan/EFT-Cayan-SigCap-Controller.js?version=1.4.3"></script>
+ <script type="text/javascript" src="/plugins/sample/cayan/EFT-Cayan-Cancel-Controller.js?version=1.4.3"></script>
+ <script type="text/javascript" src="/plugins/sample/cayan/EFT-Cayan-Void-Config.js?version=1.4.3"></script>
+ <script type="text/javascript" src="/plugins/sample/cayan/EFT-Cayan-Service.js?version=1.4.3"></script>
+
+<!--FACTURACION ELECTRONICA-->
+<script type="text/javascript" src="/plugins/DTE_ARPIS/Config.js?version=1.4.2"></script>
+<script type="text/javascript" src="/plugins/DTE_ARPIS/ConfigFE.js?version=1.4.2"></script>
+<script type="text/javascript" src="/customizations/js/controllers/xml2json.js?version=1.4.2"></script>
+<script type="text/javascript" src="/customizations/js/controllers/ModalPopUpJQ.js?version=1.4.2"></script>
+<script type="text/javascript" src="/customizations/js/Services/FuncionesCtrl.js?version=1.4.2"></script>
+<script type="text/javascript" src="/customizations/js/Services/AlertCtrl.js?version=1.4.2"></script>
+<script type="text/javascript" src="/customizations/js/Services/ModalNCReqInfCtrl.js?version=1.4.2"></script>
+
+<!--FACTURACION ELECTRONICA Y EFT TRANSBANK-->
+<script type="text/javascript" src="/customizations/js/services/ModalYesNoCtrl.js?version=1.4.2"></script>
+<script type="text/javascript" src="/customizations/js/scripts/bootstrap.min.js?version=1.4.2"></script>
+
+<!--EFT TRANSBANK-->
+<script type="text/javascript" src="/customizations/js/controllers/PPTransBankPaymentCtrl.js?version=1.4.2"></script>
+<script type="text/javascript" src="/customizations/js/controllers/TransBankPaymentCtrl.js?version=1.4.2"></script>
+<script type="text/javascript" src="/customizations/js/scripts/jquery.min.js?version=1.4.2"></script>
+<script type="text/javascript" src="/customizations/js/scripts/jquery.modal.min.js?version=1.4.2"></script>
+
+
+<!-- CONFIGURACIONES VYV -->
+<script type="text/javascript" src="/customizations/js/controllers/VyVConfiguraciones.js?version=1.4.2"></script>
+<script type="text/javascript" src="/customizations/js/Services/ModalAnulacionTBKComanAdmin.js?version=1.4.2"></script>
+<script type="text/javascript" src="/customizations/js/Services/ModalInyeccionHISTVenta.js?version=1.4.2"></script>
+
+<!-- COORDENADAS VYV -->
+<script type="text/javascript" src="/customizations/js/controllers/VyVSolicitudCoordenadasConf.js?version=1.4.2"></script>
+<script type="text/javascript" src="/customizations/js/Services/ModalSolicitudCoordenadas.js?version=1.4.2"></script>
+
+<!-- PROMOCIONES VYV -->
+<script type="text/javascript" src="/plugins/PROMO_VyV/Config.js?version=1.4.2"></script>
+
+<!-- POSFLAGCONTROL-->
+<script type="text/javascript" src="/plugins/FEBOS/Controllers/PosFlagControlCtrl.js?version=1.4.2"></script>
+<script type="text/javascript" src="/plugins/FEBOS/Listeners/PosFlagControlListener.js?version=1.4.2"></script>
+<script type="text/javascript" src="/plugins/FEBOS/Services/PosFlagControlMain.js?version=1.4.2"></script>
+<script type="text/javascript" src="/plugins/FEBOS/Services/PosFlagControlPrismService.js?version=1.4.2"></script>
+
+  <!--Validar RUT Cliente--> 
+<script type="text/javascript" src="/customizations/js/controllers/ValidarClienteCrtl.js?version=1.4.2"></script>
+
+<!-- VYV Autompletar Direcciones
+<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBG081FepoZj_MM-asgOKXxqu30Xyt3jbw&libraries=places"> </script>-->
+
+
+<!--Medios de Pago Digitales--> 
+<script type="text/javascript" src="/customizations/js/controllers/MediosPagoDigCtrl.js?version=1.4.2"></script>
+<script type="text/javascript" src="/customizations/js/controllers/VyVTenderCtrl.js?version=1.4.2"></script>
+
+<!--Validar tipos de DTE--> 
+<script type="text/javascript" src="/customizations/js/controllers/VyVTipoDocCtrl.js?version=1.4.2"></script>
+
+<!--Descuento Cambios LEVIS  -->
+<script type="text/javascript" src="/plugins/LEVIS/DescuentoCambio.js?version=1.4.2"></script>
+
+  <!--Validar RUT Empleado--> 
+<script type="text/javascript" src="/customizations/js/controllers/ValidarEmpleadoCrtl.js?version=1.4.2"></script>
+
+
+<!--Plugin para instalar en tiendas Marketplace para modificar origen nota de credito
+Esto solo debe estar en el Servidor o en las cajas como las del CD
+NO DEBE ESTAR HABILITADA EN LAS TIENDAS
+
+<script type="text/javascript" src="/customizations/js/controllers/VyVNotaCreditoMarketplace.js?version=1.4.2"></script>
+--> 
+
+<!--Plugin para permitir cambios de boletas de MarketPlace en tiendas--> 
+<script type="text/javascript" src="/customizations/js/controllers/VyVCambioMarketPlaceTienda.js?version=1.4.2"></script>
+
+<!--Descuento Cambios LEVIS -->
+<script type="text/javascript" src="/plugins/LEVIS/AjusteRecepcion.js?version=1.4.2"></script> 
+
+<!--Ajustes de Recepcion--> 
+<script type="text/javascript" src="/plugins/ARPIS/AjusteRecepcion/ARPISAjusteRecepcion.js?version=1.4.3"></script>
+
+<!-- CONTROLA LOS DESCUENTOS PARA FUNCIONARIOS-->
+<script type="text/javascript" src="/plugins/LEVIS//DESCUENTOFUNCIONARIO/DescuentoFuncionario.js?version=1.4.2"></script>

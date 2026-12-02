@@ -1,0 +1,6 @@
+<!--
+<div class="row">
+    <div class="col-xs-6 cm-strong" data-translate="4725">Old Quantity</div>
+    <div class="col-xs-6 text-right">{{selectedItem.origvalue||0 | number}}</div>
+</div>
+-->
