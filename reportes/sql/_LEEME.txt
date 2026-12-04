@@ -1,0 +1,17 @@
+Queries del modulo de reportes (solo lectura, se ejecutan en la BBDD Oracle local de la tienda).
+
+Convenciones de plantilla (las procesa reportes/lib/Plantilla.php):
+
+  :NOMBRE              bind de un filtro o constante (config/filtros.php y 'constantes' de config/config.php).
+                       Las listas (multiselect) se expanden a :NOMBRE_0, :NOMBRE_1, ...
+  :FECHA_DESDE         filtros de rango de fecha (texto 'YYYY-MM-DD'). Igual para PERIODO1_ / PERIODO2_.
+  :FECHA_HASTA
+  {{NOMBRE: texto}}    el texto se incluye solo si el filtro/flag NOMBRE tiene valor.
+  {{!NOMBRE: texto}}   el texto se incluye solo si el filtro/flag NOMBRE NO tiene valor.
+  #NOMBRE#             se reemplaza por el nombre real de la tabla opcional ('tablas_opcionales' de config.php).
+
+Las fechas se filtran como  col >= TO_DATE(:FECHA_DESDE) AND col < TO_DATE(:FECHA_HASTA) + 1
+(equivalente al TRUNC(col) BETWEEN ... del package VYV_REPORT_GENERIC, pero permite usar indices).
+
+Solo se aceptan sentencias SELECT / WITH: el motor rechaza cualquier otra cosa y ademas abre
+la transaccion en modo READ ONLY, por lo que estas queries no pueden modificar la BBDD.

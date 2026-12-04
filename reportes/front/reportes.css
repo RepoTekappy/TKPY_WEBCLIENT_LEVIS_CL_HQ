@@ -1,0 +1,109 @@
+/* Modulo Reportes - estilos acotados al contenedor .tkr */
+.tkr { padding-top: 12px; padding-bottom: 80px; font-size: 13px; }
+
+/* Tarjetas */
+.tkr .tkr-card { background: #fff; border-radius: 4px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.tkr .tkr-card-head { border-radius: 4px 4px 0 0; }
+.tkr .tkr-card-head { background: #1f3b5a; color: #fff; padding: 9px 14px; font-size: 14px; font-weight: bold;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tkr .tkr-card-head small { font-weight: normal; opacity: .85; font-size: 12px; }
+.tkr .tkr-card-body { padding: 14px; }
+.tkr .tkr-alerta { margin-bottom: 14px; }
+
+/* Lista de reportes */
+.tkr .tkr-menu .tkr-card-body { max-height: calc(100vh - 160px); overflow-y: auto; padding: 10px; }
+.tkr .tkr-badge { font-size: 10px; padding: 2px 7px; border-radius: 10px; letter-spacing: .5px; }
+.tkr .tkr-badge-tienda { background: #3c8d40; }
+.tkr .tkr-badge-hq { background: #c77c02; }
+.tkr .tkr-grupo { margin: 12px 4px 4px; font-weight: bold; color: #888; text-transform: uppercase; font-size: 11px; letter-spacing: .5px; }
+.tkr .tkr-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: 3px;
+  color: #333; text-decoration: none; border-left: 3px solid transparent; }
+.tkr .tkr-item:hover { background: #eef3f8; text-decoration: none; }
+.tkr .tkr-item.activo { background: #e1ecf7; border-left-color: #2a6db0; color: #1f3b5a; font-weight: bold; }
+.tkr .tkr-item-fmt { font-size: 10px; color: #3c8d40; border: 1px solid #3c8d40; border-radius: 3px; padding: 0 4px; font-weight: normal; }
+.tkr .tkr-ayuda { padding: 10px 4px; color: #777; }
+
+/* Estado vacio */
+.tkr .tkr-vacio { text-align: center; color: #777; padding: 40px 14px; }
+.tkr .tkr-vacio-titulo { font-size: 16px; color: #1f3b5a; margin-bottom: 6px; font-weight: bold; }
+
+/* Secciones de filtros */
+.tkr .tkr-seccion { border-bottom: 1px solid #eee; padding-bottom: 12px; margin-bottom: 12px; }
+.tkr .tkr-seccion-titulo { font-size: 11px; font-weight: bold; text-transform: uppercase; color: #2a6db0; letter-spacing: .5px; margin-bottom: 8px; }
+.tkr .tkr-filtros { display: flex; flex-wrap: wrap; gap: 14px 24px; }
+.tkr .tkr-filtro { flex: 0 1 340px; min-width: 240px; }
+.tkr .tkr-filtro-ancho { flex: 1 1 100%; }
+.tkr .tkr-filtros-fechas .tkr-filtro { flex-basis: 440px; }
+/* Otros filtros: cada filtro toma el ancho de su contenido (ej: Tipo Documento con sus 3 opciones en una linea) */
+.tkr .tkr-filtros-otros .tkr-filtro { flex: 0 0 auto; max-width: 100%; }
+.tkr .tkr-filtros-otros .tkr-chips { flex-wrap: nowrap; }
+.tkr .tkr-chip { white-space: nowrap; }
+.tkr .tkr-label { display: block; font-weight: bold; color: #444; margin-bottom: 5px; }
+.tkr .tkr-req { color: #c9302c; }
+.tkr .tkr-ayuda-filtro { font-size: 11px; color: #888; margin-top: 4px; }
+.tkr .form-control { height: 32px; }
+.tkr .form-control.input-sm { height: 28px; }
+
+/* Valor fijo (tienda) */
+.tkr .tkr-fijo { background: #f3f6f9; border: 1px solid #d5dde6; border-radius: 3px; padding: 6px 10px; color: #1f3b5a; font-weight: bold; }
+
+/* Fechas */
+.tkr .tkr-rango { display: flex; align-items: center; gap: 8px; }
+.tkr .tkr-fecha { width: 175px; }
+.tkr .tkr-fecha .btn { height: 32px; padding: 4px 9px; color: #333 !important; background: #fff !important; }
+.tkr .uib-datepicker-popup { font-size: 12px; }
+.tkr .uib-datepicker-popup.dropdown-menu { max-height: none !important; overflow: visible !important; z-index: 1060; }
+.tkr .uib-datepicker-popup .btn { color: #333; background: #fff; }
+.tkr .uib-datepicker-popup .btn.active, .tkr .uib-datepicker-popup .btn-info { background: #2a6db0 !important; color: #fff !important; }
+.tkr .tkr-al { color: #777; }
+.tkr .tkr-rapidos { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 5px; }
+
+/* Chips */
+.tkr .tkr-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tkr .tkr-chip { display: inline-block; border: 1px solid #c8d3de; background: #fff; color: #335; border-radius: 14px;
+  padding: 3px 11px; font-size: 12px; cursor: pointer; line-height: 1.5; }
+.tkr .tkr-chip:hover { background: #eef3f8; }
+.tkr .tkr-chip-on, .tkr .tkr-chip-on:hover { background: #2a6db0; border-color: #2a6db0; color: #fff; }
+
+/* Lista con busqueda (tiendas) */
+.tkr .tkr-multi { border: 1px solid #d5dde6; border-radius: 3px; }
+.tkr .tkr-multi-head { display: flex; align-items: center; gap: 6px; padding: 6px; background: #f7f9fb; border-bottom: 1px solid #e3e8ee; }
+.tkr .tkr-multi-head input { max-width: 260px; }
+.tkr .tkr-contador { margin-left: auto; color: #666; font-size: 12px; white-space: nowrap; }
+.tkr .tkr-multi-lista { max-height: 200px; overflow-y: auto; padding: 6px 8px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2px 12px; align-content: start; }
+.tkr .tkr-check { font-weight: normal; margin: 0; padding: 3px 4px; cursor: pointer; border-radius: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tkr .tkr-check:hover { background: #eef3f8; }
+.tkr .tkr-check.marcado { background: #e1ecf7; color: #1f3b5a; }
+.tkr .tkr-check input { margin-right: 4px; }
+.tkr .tkr-multi-pie { padding: 5px 8px; border-top: 1px solid #e3e8ee; font-size: 11px; color: #888; }
+.tkr .tkr-multi-pie-on { background: #fff8e5; color: #8a6100; font-weight: bold; }
+.tkr .tkr-seleccion {padding: 6px 8px; border-top: 1px solid #e3e8ee; display: flex; flex-wrap: wrap; gap: 5px; }
+
+/* Acciones */
+.tkr .tkr-acciones { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+/* El tema oscuro de Prism pinta los .btn; se fuerzan colores para que PDF / Excel se lean */
+.tkr .tkr-formatos .btn, .tkr .tkr-formatos .btn:hover, .tkr .tkr-formatos .btn:focus {
+  color: #333 !important; background: #fff !important; background-image: none !important; border-color: #c8d3de !important; }
+.tkr .tkr-formatos .btn.active, .tkr .tkr-formatos .btn.active:hover, .tkr .tkr-formatos .btn.active:focus {
+  background: #1f3b5a !important; color: #fff !important; border-color: #1f3b5a !important; box-shadow: none; }
+.tkr .tkr-ejecutar { min-width: 130px; font-weight: bold; }
+
+/* Resultado */
+.tkr .tkr-filtros-usados { margin-bottom: 8px; }
+.tkr .tkr-filtros-usados span { display: inline-block; margin: 0 6px 6px 0; font-size: 12px; color: #335;
+  background: #f3f6f9; border-radius: 3px; padding: 2px 8px; }
+.tkr .tkr-tabla { overflow: auto; max-height: calc(100vh - 300px); margin-bottom: 15px; }
+.tkr .tkr-tabla table { font-size: 12px; white-space: nowrap; margin-bottom: 0; }
+.tkr .tkr-tabla thead th { position: sticky; top: 0; background: #1f3b5a; color: #fff; z-index: 1; }
+.tkr .tkr-tabla .num { text-align: right; }
+.tkr .tkr-g0 td { background: #dfe8f1; font-weight: bold; }
+.tkr .tkr-g1 td { background: #eef3f8; font-weight: bold; }
+.tkr .tkr-g2 td { background: #f6f9fc; font-style: italic; }
+.tkr .tkr-subtotal td { background: #f5f5f5; font-weight: bold; border-top: 1px solid #ccc; }
+.tkr .tkr-total td { background: #1f3b5a; color: #fff; font-weight: bold; }
+
+/* Barra inferior con el boton RetailPro (fuera de .tkr) */
+.tkr-barra-inferior { min-height: 0; }
+.tkr-barra-inferior .tkr-barra-inferior-contenido { display: flex; justify-content: flex-end; padding: 0 4px; }

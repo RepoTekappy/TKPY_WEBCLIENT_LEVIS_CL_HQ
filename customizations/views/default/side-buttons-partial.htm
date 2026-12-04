@@ -31,6 +31,14 @@
         </button>
       </div>
     </div>
+	<!-- REPORTES (TEKAPPY): reemplazo de Reportes VyV -->
+	<div class="row top-margin" ng-show="displayOpsButton || displayACButton">
+      <div class="col-xs-12">
+        <button ng-controller="ReportesMenuCtrl" event-name="mainReportesTekappy" id="mainReportesButton" class="btn btn-default RPOptionButton leftalign btn-block" ng-click="goToReportes()" type="button">
+          <span>Reportes</span>
+        </button>
+      </div>
+    </div>
 	<div ng-if="storeActive">
       <div ng-repeat="button in sideButtons" class="row top-margin">
         <div class="col-xs-12">

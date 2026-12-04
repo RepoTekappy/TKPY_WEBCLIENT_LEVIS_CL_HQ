@@ -47,6 +47,10 @@
 	//****** AJUSTE RECEPCION ******//
 	dependencies.push('prismPluginsARPIS.module.ARPISAjusteRecepcionRouteModule');
 	dependencies.push('prismPluginsARPIS.controller.ARPISAjusteRecepcion');
+
+	//****** REPORTES (TEKAPPY): reemplazo de Reportes VyV, carpeta /reportes ******//
+	dependencies.push('tekappyReportes.module.route');
+	dependencies.push('tekappyReportes.controller');
    
     /*DO NOT MODIFY BELOW THIS LINE!*/
     ng.module('prismApp.customizations', dependencies, null);

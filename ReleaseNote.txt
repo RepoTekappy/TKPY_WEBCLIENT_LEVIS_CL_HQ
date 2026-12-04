@@ -1,2 +1,10 @@
+Version 1.1 (04-12-2026)
+Nueva opcion de menu "Reportes" que reemplaza a Reportes VyV en HQ (carpeta /reportes: PHP + consultas SQL de solo
+lectura, salida en pantalla, PDF y Excel). No requiere cambios en la BBDD.
+Instalacion 'HQ' en reportes/config/config.php: se ven todos los reportes (17) y en Tiendas se eligen una o varias;
+sin seleccionar ninguna se consideran todas las tiendas activas de la subsidiaria.
+Datos equivalentes a Reportes VyV segun los .rpt (medios de pago con los nombres de VyV, Neto/IVA, cuadros resumen).
+Productos excluidos (bolsas) en reportes/config/config.php (PRODUCTOS_EXCLUIDOS): no cuentan en unidades ni UPT.
+
 Version 1.0 (18/08/2025)
 Version inicial para Prism2.X en Chile

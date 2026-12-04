@@ -1,0 +1,209 @@
+<div class="container-fluid tkr">
+  <div class="row">
+    <!-- ============ Lista de reportes ============ -->
+    <div class="col-xs-12 col-sm-4 col-md-3">
+      <div class="tkr-card tkr-menu">
+        <div class="tkr-card-head">
+          <span>Reportes</span>
+          <span class="tkr-badge" ng-class="instalacion === 'HQ' ? 'tkr-badge-hq' : 'tkr-badge-tienda'">{{instalacion}}</span>
+        </div>
+        <div class="tkr-card-body">
+          <input type="text" class="form-control" placeholder="Buscar reporte..." ng-model="ui.busqueda">
+          <div ng-if="cargando" class="tkr-ayuda">Cargando reportes...</div>
+          <div ng-repeat="g in grupos">
+            <div class="tkr-grupo">{{g.titulo}}</div>
+            <a href="" class="tkr-item" ng-repeat="r in g.reportes | filter:coincide"
+               ng-class="{'activo': sel.id === r.id}" ng-click="seleccionar(r)">
+              {{r.titulo}}
+              <span class="tkr-item-fmt" ng-if="r.formato === 'excel'">Excel</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Filtros y resultado ============ -->
+    <div class="col-xs-12 col-sm-8 col-md-9">
+      <div class="alert alert-danger tkr-alerta" ng-if="error">{{error}}</div>
+
+      <div class="tkr-card" ng-if="!sel && !cargando">
+        <div class="tkr-card-body tkr-vacio">
+          <div class="tkr-vacio-titulo">Seleccione un reporte</div>
+          <div>Elija un reporte de la lista de la izquierda para ver sus filtros.</div>
+        </div>
+      </div>
+
+      <div class="tkr-card" ng-if="sel">
+        <div class="tkr-card-head"><span>{{sel.titulo}}</span></div>
+        <div class="tkr-card-body">
+          <form name="frmReporte" novalidate ng-submit="ejecutar()">
+
+            <div class="tkr-seccion" ng-repeat="s in secciones">
+              <div class="tkr-seccion-titulo">{{s.titulo}}</div>
+
+              <div class="tkr-filtros" ng-class="'tkr-filtros-' + s.clave">
+                <div class="tkr-filtro" ng-repeat="id in s.filtros" ng-init="f = filtrosDef[id]"
+                     ng-class="{'tkr-filtro-ancho': f.tipo === 'multiselect' && !esFijo(id) && id === 'TIENDAS'}">
+                  <label class="tkr-label">{{f.titulo}} <span ng-if="f.requerido && !esFijo(id)" class="tkr-req">*</span>
+                    <small ng-if="cargandoOpc[id]" class="text-muted">cargando...</small></label>
+
+                  <!-- Valor fijo (instalacion de tienda) -->
+                  <div ng-if="esFijo(id)" class="tkr-fijo">{{fijos[id].TEXTO}}</div>
+
+                  <!-- Rango de fechas -->
+                  <div ng-if="f.tipo === 'rango_fecha'">
+                    <!-- Calendario con formato configurable (config.php formato_fecha); se puede escribir o elegir -->
+                    <div class="tkr-rango">
+                      <div class="input-group tkr-fecha">
+                        <input type="text" class="form-control" ng-model="valores[id].desde" placeholder="{{formatoFecha | lowercase}}"
+                               uib-datepicker-popup="{{formatoFecha}}" is-open="calendario.abiertos[id + '_desde']"
+                               datepicker-options="calendario.opciones" show-button-bar="true"
+                               current-text="Hoy" clear-text="Borrar" close-text="Cerrar"
+                               ng-click="abrirCalendario(id + '_desde')">
+                        <span class="input-group-btn">
+                          <button type="button" class="btn btn-default" ng-click="abrirCalendario(id + '_desde')">
+                            <i class="glyphicon glyphicon-calendar"></i></button>
+                        </span>
+                      </div>
+                      <span class="tkr-al">al</span>
+                      <div class="input-group tkr-fecha">
+                        <input type="text" class="form-control" ng-model="valores[id].hasta" placeholder="{{formatoFecha | lowercase}}"
+                               uib-datepicker-popup="{{formatoFecha}}" is-open="calendario.abiertos[id + '_hasta']"
+                               datepicker-options="calendario.opciones" show-button-bar="true"
+                               current-text="Hoy" clear-text="Borrar" close-text="Cerrar"
+                               ng-click="abrirCalendario(id + '_hasta')">
+                        <span class="input-group-btn">
+                          <button type="button" class="btn btn-default" ng-click="abrirCalendario(id + '_hasta')">
+                            <i class="glyphicon glyphicon-calendar"></i></button>
+                        </span>
+                      </div>
+                    </div>
+                    <div class="tkr-rapidos">
+                      <button type="button" class="tkr-chip" ng-click="rangoRapido(id, 'hoy')">Hoy</button>
+                      <button type="button" class="tkr-chip" ng-click="rangoRapido(id, 'ayer')">Ayer</button>
+                      <button type="button" class="tkr-chip" ng-click="rangoRapido(id, 'semana')">Esta semana</button>
+                      <button type="button" class="tkr-chip" ng-click="rangoRapido(id, 'mes')">Este mes</button>
+                      <button type="button" class="tkr-chip" ng-click="rangoRapido(id, 'mes_anterior')">Mes anterior</button>
+                    </div>
+                  </div>
+
+                  <!-- Lista de un valor -->
+                  <select ng-if="f.tipo === 'select' && !esFijo(id)" class="form-control" ng-model="valores[id]"
+                          ng-change="cambioFiltro(id)" ng-options="o.ID as o.TEXTO for o in opciones[id]">
+                    <option value="">-- Seleccione --</option>
+                  </select>
+
+                  <!-- Lista de varios valores: tiendas (lista con busqueda) -->
+                  <div ng-if="f.tipo === 'multiselect' && !esFijo(id) && (opciones[id].length > 12 || id === 'TIENDAS')" class="tkr-multi">
+                    <div class="tkr-multi-head">
+                      <input type="text" class="form-control input-sm" placeholder="Buscar..." ng-model="ui.buscarOpc[id]">
+                      <button type="button" class="btn btn-default btn-sm" ng-click="marcarTodos(id, true)">Todas</button>
+                      <button type="button" class="btn btn-default btn-sm" ng-click="marcarTodos(id, false)">Ninguna</button>
+                      <span class="tkr-contador">{{valores[id].length || 0}} de {{opciones[id].length || 0}}</span>
+                    </div>
+                    <div class="tkr-multi-lista">
+                      <label class="tkr-check" ng-repeat="o in opcionesVisibles(id)" ng-class="{'marcado': estaMarcado(id, o)}">
+                        <input type="checkbox" ng-checked="estaMarcado(id, o)" ng-click="marcar(id, o)"> {{o.TEXTO}}
+                      </label>
+                      <div ng-if="!opcionesVisibles(id).length && !cargandoOpc[id]" class="text-muted">Sin opciones</div>
+                    </div>
+                    <div class="tkr-seleccion" ng-if="seleccionados(id).length && seleccionados(id).length <= 10">
+                      <span class="tkr-chip tkr-chip-on" ng-repeat="o in seleccionados(id)" ng-click="marcar(id, o)">{{o.TEXTO}} &times;</span>
+                    </div>
+                    <div class="tkr-multi-pie" ng-if="f.ayuda && !f.requerido"
+                         ng-class="{'tkr-multi-pie-on': !(valores[id].length)}">{{f.ayuda}}</div>
+                  </div>
+
+                  <!-- Lista de varios valores: pocas opciones (botones) -->
+                  <div ng-if="f.tipo === 'multiselect' && !esFijo(id) && !(opciones[id].length > 12 || id === 'TIENDAS')">
+                    <div class="tkr-chips">
+                      <button type="button" class="tkr-chip" ng-repeat="o in opciones[id]"
+                              ng-class="{'tkr-chip-on': estaMarcado(id, o)}" ng-click="marcar(id, o)">{{o.TEXTO}}</button>
+                      <span ng-if="!opciones[id].length && !cargandoOpc[id]" class="text-muted">Sin opciones</span>
+                    </div>
+                    <div class="tkr-ayuda-filtro" ng-if="!f.requerido">{{f.ayuda || 'Sin seleccionar = todos'}}</div>
+                  </div>
+
+                  <!-- Texto -->
+                  <input ng-if="f.tipo === 'texto'" type="text" maxlength="50" class="form-control"
+                         ng-model="valores[id]" placeholder="{{f.placeholder}}">
+                </div>
+              </div>
+            </div>
+
+            <div class="tkr-acciones">
+              <div class="btn-group tkr-formatos">
+                <button type="button" class="btn btn-default" ng-if="sel.formato !== 'excel'"
+                        ng-class="{'active': op.formato === 'pantalla'}" ng-click="op.formato = 'pantalla'">Ver en pantalla</button>
+                <button type="button" class="btn btn-default" ng-if="sel.formato !== 'excel'"
+                        ng-class="{'active': op.formato === 'pdf'}" ng-click="op.formato = 'pdf'">PDF</button>
+                <button type="button" class="btn btn-default"
+                        ng-class="{'active': op.formato === 'excel'}" ng-click="op.formato = 'excel'">Excel</button>
+              </div>
+              <button type="submit" class="btn btn-primary tkr-ejecutar" ng-disabled="ejecutando">
+                <span ng-if="!ejecutando">Ejecutar</span>
+                <span ng-if="ejecutando">Generando...</span>
+              </button>
+              <button type="button" class="btn btn-default" ng-if="resultado" ng-click="limpiar()">Limpiar resultado</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ============ Resultado en pantalla ============ -->
+      <div class="tkr-card" ng-if="resultado">
+        <div class="tkr-card-head">
+          <span>{{resultado.titulo}}</span>
+          <small>{{resultado.filas}} registros &middot; {{resultado.segundos}} s &middot; {{resultado.generado}}</small>
+        </div>
+        <div class="tkr-card-body">
+          <div class="tkr-filtros-usados"><span ng-repeat="t in resultado.filtros">{{t}}</span></div>
+          <div class="alert alert-warning" ng-if="resultado.truncado">
+            En pantalla se muestran los primeros {{resultado.max_filas_pantalla}} registros.
+            Para ver todo, genere el reporte en PDF o Excel.
+          </div>
+          <div class="alert alert-info" ng-if="!resultado.filas">No hay datos para los filtros seleccionados.</div>
+
+          <div class="tkr-tabla" ng-if="resultado.filas">
+            <table class="table table-condensed">
+              <thead><tr><th ng-repeat="c in resultado.columnas" ng-class="{'num': c.numero}">{{c.titulo}}</th></tr></thead>
+              <tbody>
+                <tr ng-repeat-start="l in resultado.lineas" ng-if="l.tipo === 'grupo'" class="tkr-g{{l.nivel}}">
+                  <td colspan="{{resultado.columnas.length}}">{{l.texto}}</td>
+                </tr>
+                <tr ng-repeat-end ng-if="l.tipo !== 'grupo'" ng-class="'tkr-' + l.tipo">
+                  <td ng-repeat="c in l.celdas track by $index" ng-class="{'num': resultado.columnas[$index].numero}">
+                    <span ng-if="$first && l.tipo !== 'fila' && !c">{{l.texto}}</span>{{c}}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div ng-repeat="res in resultado.resumenes" class="tkr-tabla">
+            <h4>{{res.titulo}}</h4>
+            <table class="table table-condensed">
+              <thead><tr><th ng-repeat="c in res.columnas" ng-class="{'num': c.numero}">{{c.titulo}}</th></tr></thead>
+              <tbody>
+                <tr ng-repeat="l in res.lineas" ng-class="'tkr-' + l.tipo">
+                  <td ng-repeat="c in l.celdas track by $index" ng-class="{'num': res.columnas[$index].numero}">
+                    <span ng-if="$first && l.tipo !== 'fila' && !c">{{l.texto}}</span>{{c}}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Barra inferior estandar de Prism con el boton RetailPro que abre el menu lateral -->
+<div class="navbar navbar-fixed-bottom navbar-default tkr-barra-inferior">
+  <div class="tkr-barra-inferior-contenido">
+    <div class="btn-group">
+      <rp-button></rp-button>
+    </div>
+  </div>
+</div>
