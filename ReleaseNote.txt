@@ -1,3 +1,24 @@
+Version 1.2 (17-12-2026)
+Reportes - Sabana: mismas columnas y orden que la Sabana de VyV (vyv_rptSabana.rpt): Num. Tienda, Nombre Tienda,
+Tipo Documento, Folio, Fecha, RUT Cliente, Nombre Cliente, Apellido Cliente, UserName, Empleado, RUT Empleado,
+Unidades, IVA, NETO, TOTAL. El Excel trae solo la tabla (encabezado en la fila 1, sin titulo ni totales) para usarlo
+directo con BUSCARV.
+Reportes: folios y numeros de documento van en Excel como numero (antes texto), asi BUSCARV los encuentra.
+Reportes: revision de los 17 reportes contra los .rpt de VyV; mismas columnas, titulos y orden que el sistema antiguo:
+- Cierre Contabilidad y Cierre Contabilidad con Tipo Doc.: una linea por documento y medio de pago (Fecha, Tpo,
+  N° Boleta, Cliente, M. Pago, Monto Pagado, Tienda, Monto Neto, IVA, Bruto, N° Pedido); antes era un total por medio
+  de pago. Se elimina sql/cierre_contabilidad_tipo_doc.sql (ambos usan sql/cierre_contabilidad.sql).
+- Ventas Vendedor X Dia Acumulado: detalle diario agrupado por colaborador (Fecha, Factura, Boleta, Notas Cred.,
+  Ticket promedio monto y unidad, Unidades, Neto, Iva, Total) en vez de unidades y venta acumuladas.
+- Ventas Vendedor X Dia: columnas en el orden de VyV (Colaborador, Factura, Boleta, Notas Cred., Ticket promedio...).
+- Notas De Credito: quiebre por tienda y tienda origen, columnas de VyV (Tipo Documento, Folio, Fecha, Tipo Doc. Ori.,
+  Folio Ori., Id. Ecomm., RUT, Nombre o Razon Social, Neto, IVA, Total) y cantidad de documentos.
+- Click & Collect: columnas de VyV (Fecha, Folio, Nombre Cliente, RUT Cliente, Pedido, Neto, IVA, Total) y cantidad
+  de pedidos.
+- Self Checkout: mismas columnas que la Sabana. Clientes E-Receipt: TIENDA, NOMBRE TIENDA, FECHA, RUT, CLIENTE, EMAIL,
+  FEC. NACIMIENTO. Descuento Funcionario: RUT, EMPLEADO, CUPO_TOTAL, CUPO_UTILIZADO, CUPO_DISPONIBLE.
+- Sabana, Self Checkout, Clientes E-Receipt y Descuento Funcionario: Excel con solo la tabla, como el de VyV.
+
 Version 1.1 (04-12-2026)
 Nueva opcion de menu "Reportes" que reemplaza a Reportes VyV en HQ (carpeta /reportes: PHP + consultas SQL de solo
 lectura, salida en pantalla, PDF y Excel). No requiere cambios en la BBDD.

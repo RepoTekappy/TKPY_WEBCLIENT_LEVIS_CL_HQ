@@ -1,16 +1,20 @@
 -- Sabana (detalle de documentos con vendedor)
 -- Origen: vyv_rptSabana.rpt -> VYV_REPORT_GENERIC.SP_REPORTE_SABANA
+-- Mismas columnas y en el mismo orden que el .rpt: Num. Tienda, Nombre Tienda, Tipo Documento, Folio, Fecha,
+-- RUT Cliente, Nombre Cliente, Apellido Cliente, UserName, Empleado, RUT Empleado, Unidades, IVA, NETO, TOTAL.
 -- RUT_EMPLEADO: si el documento lo hizo el empleado generico (constante EMPLEADO_GENERICO_SID)
 -- se busca el empleado por login; si no, por SID; si no se encuentra se usa la tabla opcional
 -- EMPLOYEE_SABANA y, en ultimo caso, el login.
-SELECT i1.store_no || ' - ' || i1.store_name                       AS TIENDA,
+SELECT i1.store_no                                                 AS NUM_TIENDA,
+       i1.store_name                                               AS NOMBRE_TIENDA,
        i1.pos_flag1                                                AS TIPO_DOC,
-       i1.tracking_no                                              AS NUMERO_DOC,
+       i1.tracking_no                                              AS FOLIO,
        i1.created_datetime                                         AS FECHA_HORA,
        c1.info1                                                    AS RUT_CLIENTE,
-       TRIM(c1.first_name || ' ' || c1.last_name)                  AS CLIENTE,
-       i1.employee1_login_name                                     AS LOGIN_VENDEDOR,
-       i1.employee1_full_name                                      AS VENDEDOR,
+       c1.first_name                                               AS NOMBRE_CLIENTE,
+       c1.last_name                                                AS APELLIDO_CLIENTE,
+       i1.employee1_login_name                                     AS USERNAME,
+       i1.employee1_full_name                                      AS EMPLEADO,
        NVL(CASE WHEN TO_CHAR(i1.employee1_sid) = :EMPLEADO_GENERICO_SID
                 THEN (SELECT TO_CHAR(e.empl_no1) FROM rps.employee e
                        WHERE e.user_name = i1.employee1_login_name AND ROWNUM = 1)
@@ -27,14 +31,12 @@ SELECT i1.store_no || ' - ' || i1.store_name                       AS TIENDA,
          WHEN i1.pos_flag1 = '61 NOTA CRED ELECT'                     THEN 0 - NVL(i1.return_qty, 0)
          ELSE 0
        END                                                         AS UNIDADES,
+       ROUND((NVL(i1.transaction_total_amt, 0) + NVL(i1.rounding_offset, 0))
+             - (NVL(i1.transaction_total_amt, 0) + NVL(i1.rounding_offset, 0)) / :FACTOR_IVA)     AS IVA,
        (NVL(i1.transaction_total_amt, 0) + NVL(i1.rounding_offset, 0))
          - ROUND((NVL(i1.transaction_total_amt, 0) + NVL(i1.rounding_offset, 0))
                  - (NVL(i1.transaction_total_amt, 0) + NVL(i1.rounding_offset, 0)) / :FACTOR_IVA) AS NETO,
-       ROUND((NVL(i1.transaction_total_amt, 0) + NVL(i1.rounding_offset, 0))
-             - (NVL(i1.transaction_total_amt, 0) + NVL(i1.rounding_offset, 0)) / :FACTOR_IVA)     AS IVA,
-       NVL(i1.transaction_total_amt, 0) + NVL(i1.rounding_offset, 0) AS TOTAL,
-       i1.notes_order                                              AS NOTAS_PEDIDO,
-       i1.notes_general                                            AS NOTAS
+       NVL(i1.transaction_total_amt, 0) + NVL(i1.rounding_offset, 0) AS TOTAL
   FROM rps.document i1
   LEFT JOIN rps.customer c1 ON c1.sid = i1.bt_cuid AND c1.sbs_sid = i1.subsidiary_sid
  WHERE i1.status = 4

@@ -44,10 +44,13 @@ class ReportesXlsx
             }
         }
 
+        $plano = !empty($rep['excel_plano']);
         $hojas = array();
-        $hojas[] = array('nombre' => 'Reporte', 'xml' => $this->hojaPrincipal($columnas, $doc, $meta, $filas, $nFiltro));
-        $definidos = array($nFiltro);
-        if (!empty($doc['resumenes'])) {
+        $hojas[] = array('nombre' => 'Reporte', 'xml' => $plano
+            ? $this->hojaPlana($rep['columnas'], $filas)
+            : $this->hojaPrincipal($columnas, $doc, $meta, $filas, $nFiltro));
+        $definidos = $plano ? array() : array($nFiltro);
+        if (!$plano && !empty($doc['resumenes'])) {
             $hojas[] = array('nombre' => 'Resumen', 'xml' => $this->hojaResumen($doc['resumenes'], $meta));
         }
         return $this->empaquetar($hojas, $definidos);
@@ -116,6 +119,36 @@ class ReportesXlsx
         }
         $xml .= '</worksheet>';
         return $xml;
+    }
+
+    /**
+     * Hoja con solo la tabla, como el Excel de VyV: encabezado en la fila 1 y los datos desde la fila 2,
+     * sin titulo, filtros aplicados, totales ni columnas de agrupacion. Sirve directo para BUSCARV.
+     */
+    private function hojaPlana(array $columnas, array $filas)
+    {
+        $f = array();
+        $celdas = array();
+        foreach ($columnas as $i => $c) {
+            $celdas[] = $this->celdaTexto($this->col($i), $c['titulo'], self::E_CABECERA);
+        }
+        $f[] = $this->fila(1, $celdas);
+        $r = 2;
+        foreach ($filas as $dato) {
+            $celdas = array();
+            foreach ($columnas as $i => $c) {
+                $v = isset($dato[$c['campo']]) ? $dato[$c['campo']] : null;
+                $celdas[] = $this->celdaValor($this->col($i) . $r, $v, $c['tipo']);
+            }
+            $f[] = '<row r="' . $r . '">' . implode('', $celdas) . '</row>';
+            $r++;
+        }
+        return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            . '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+            . '<dimension ref="A1:' . $this->col(count($columnas) - 1) . max(1, $r - 1) . '"/>'
+            . '<sheetFormatPr defaultRowHeight="15"/>'
+            . $this->anchosColumnas($columnas)
+            . '<sheetData>' . implode('', $f) . '</sheetData></worksheet>';
     }
 
     /** Hoja "Resumen" con todos los cuadros resumen del reporte, uno debajo del otro. */
@@ -188,6 +221,14 @@ class ReportesXlsx
             return '';
         }
         switch ($tipo) {
+            case 'numero':
+                // Folios y codigos: numero real (para BUSCARV y para que Excel no avise "numero almacenado como
+                // texto"), sin separador de miles. Si tiene ceros a la izquierda o no es entero, queda como texto.
+                $s = trim((string)$v);
+                if (preg_match('/^-?(0|[1-9]\d{0,14})$/', $s)) {
+                    return '<c r="' . $ref . '"><v>' . $s . '</v></c>';
+                }
+                break;
             case 'entero':
             case 'moneda':
                 if (is_numeric($v)) {

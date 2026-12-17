@@ -114,9 +114,9 @@ marcado con `<<AQUI>>` y los valores de los binds. Al usuario solo se le muestra
 | Ventas Vendedor x Día Acumulado Resumen | `SP_VENTAS_VENDEDOR_DIA` | |
 | Notas de Crédito | `SP_REPORTE_NOTA_CREDITO` | |
 | Click & Collect | `SP_REPORTE_CC` | Tiendas C&C en `constantes.TIENDAS_CC` |
-| Sábana | `SP_REPORTE_SABANA` | Solo Excel. Usa `REPORTUSER.EMPLOYEE_SABANA` si existe |
-| Clientes E-Receipt | `SP_REPORTE_CLI_ERECEIPT` | |
-| Self Checkout | `SP_REPORTE_SELFCHECKOUT` | Solo Excel |
+| Sábana | `SP_REPORTE_SABANA` | Solo Excel (tabla plana). Usa `REPORTUSER.EMPLOYEE_SABANA` si existe |
+| Clientes E-Receipt | `SP_REPORTE_CLI_ERECEIPT` | Excel (tabla plana) |
+| Self Checkout | `SP_REPORTE_SELFCHECKOUT` | Solo Excel (tabla plana) |
 | Descuento Funcionario | `SP_REPORTE_DESCUENTO_FUNC` | Solo aparece si existe `REPORTUSER.TKPY_DCTO_FUNCIONARIO` |
 
 Diferencias con VyV:
@@ -139,6 +139,26 @@ Diferencias con VyV:
     `(% P2 / % P1 × 100) − 100`.
   - Acumulado Resumen: una línea por colaborador con lo acumulado del rango.
   - En notas de crédito los pagos siempre restan.
+  - Columnas con los mismos títulos y en el mismo orden que cada .rpt (revisado contra los 17 .rpt):
+    - Cierre Contabilidad (y con Tipo Doc.): una línea por documento y medio de pago con Fecha, (Tpo), N° Boleta,
+      Cliente, M. Pago, Monto Pagado, Tienda, Monto Neto, IVA, Bruto y N° Pedido. Ambos usan
+      `sql/cierre_contabilidad.sql`.
+    - Ventas Vendedor x Día y x Día Acumulado: Colaborador, Factura, Boleta, Notas Cred., Ticket promedio (monto y
+      unidad), Unidades, Neto, Iva, Total. El Acumulado es el detalle diario agrupado por colaborador.
+    - Notas de Crédito: quiebre por tienda y tienda origen; Tipo Documento, Folio, Fecha, Tipo Doc. Ori., Folio Ori.,
+      Id. Ecomm., RUT, Nombre o Razón Social, Neto, IVA, Total y cantidad de documentos.
+    - Click & Collect: Fecha, Folio, Nombre Cliente, RUT Cliente, Pedido, Neto, IVA, Total y cantidad de pedidos.
+    - Sábana y Self Checkout: Num. Tienda, Nombre Tienda, Tipo Documento, Folio, Fecha, RUT Cliente, Nombre Cliente,
+      Apellido Cliente, UserName, Empleado, RUT Empleado, Unidades, IVA, NETO, TOTAL.
+    - Clientes E-Receipt: TIENDA, NOMBRE TIENDA, FECHA, RUT, CLIENTE, EMAIL, FEC. NACIMIENTO.
+    - Descuento Funcionario: RUT, EMPLEADO, CUPO_TOTAL, CUPO_UTILIZADO, CUPO_DISPONIBLE.
+  - Excel "plano" (`excel_plano` en `config/reportes.php`): Sábana, Self Checkout, Clientes E-Receipt y Descuento
+    Funcionario se descargan como el Excel de VyV, solo la tabla con el encabezado en la fila 1 (sin título,
+    totales ni hoja resumen), para usarlos directo con BUSCARV.
+  - Folios y números de documento (tipo `numero`) van al Excel como número, no como texto, para que BUSCARV los
+    encuentre.
+  - Ventas x Producto: el .rpt tiene además Marca, Línea y Segmento, que venían de campos de RPro9 (CMS) y salían
+    vacíos en VyV; no se incluyen.
 - Ventas x Vendedor: VyV usaba vistas de RPro9 y dejaba todo en el vendedor `SYSADMIN`; aquí se usa el vendedor del
   documento de Prism.
 - Cuadros resumen (`resumen` en `config/reportes.php`): uno o varios; columnas con `calculo` suma (por defecto),
