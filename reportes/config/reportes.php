@@ -359,11 +359,13 @@ return array(
         // para usarla directo con BUSCARV / tablas dinamicas.
         'excel_plano' => true,
         // Mismas columnas y orden que vyv_rptSabana.rpt
+        // Folio como texto, igual que el Excel de VyV: las planillas de los usuarios cruzan con BUSCARV
+        // contra folios en texto y Excel no encuentra un numero buscando un texto (ni al reves).
         'columnas' => array(
             array('campo' => 'NUM_TIENDA',       'titulo' => 'Num. Tienda',      'tipo' => 'numero',    'ancho' => 6),
             array('campo' => 'NOMBRE_TIENDA',    'titulo' => 'Nombre Tienda',    'tipo' => 'texto',     'ancho' => 14),
             array('campo' => 'TIPO_DOC',         'titulo' => 'Tipo Documento',   'tipo' => 'texto',     'ancho' => 14),
-            array('campo' => 'FOLIO',            'titulo' => 'Folio',            'tipo' => 'numero',    'ancho' => 9),
+            array('campo' => 'FOLIO',            'titulo' => 'Folio',            'tipo' => 'texto',     'ancho' => 9),
             array('campo' => 'FECHA_HORA',       'titulo' => 'Fecha',            'tipo' => 'fechahora', 'ancho' => 13),
             array('campo' => 'RUT_CLIENTE',      'titulo' => 'RUT Cliente',      'tipo' => 'texto',     'ancho' => 10),
             array('campo' => 'NOMBRE_CLIENTE',   'titulo' => 'Nombre Cliente',   'tipo' => 'texto',     'ancho' => 12),

@@ -156,7 +156,8 @@ Diferencias con VyV:
     Funcionario se descargan como el Excel de VyV, solo la tabla con el encabezado en la fila 1 (sin título,
     totales ni hoja resumen), para usarlos directo con BUSCARV.
   - Folios y números de documento (tipo `numero`) van al Excel como número, no como texto, para que BUSCARV los
-    encuentre.
+    encuentre. Excepción: en la Sábana el Folio va como texto, igual que en VyV (las planillas de los usuarios lo
+    cruzan como texto).
   - Ventas x Producto: el .rpt tiene además Marca, Línea y Segmento, que venían de campos de RPro9 (CMS) y salían
     vacíos en VyV; no se incluyen.
 - Ventas x Vendedor: VyV usaba vistas de RPro9 y dejaba todo en el vendedor `SYSADMIN`; aquí se usa el vendedor del
