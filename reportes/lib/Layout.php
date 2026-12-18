@@ -169,7 +169,8 @@ class ReportesLayout
                 self::acumular($total, $clave, $tipo, $v);
             }
         }
-        ksort($datos, SORT_STRING);
+        // Orden natural: "2 - Tienda" antes que "10 - Tienda" (antes se ordenaba como texto)
+        ksort($datos, SORT_NATURAL);
 
         $lineas = array();
         foreach ($datos as $k => $acc) {
