@@ -9,6 +9,14 @@ Reportes - Libro Ventas: la tienda se muestra como en VyV, codigo-nombre (ej. J0
 tiendas van ordenadas por ese codigo.
 Reportes - tienda como en cada .rpt de VyV: Cierre Caja, Ventas x Producto, Ventas Vendedor x Dia, Acumulado y
 Acumulado Resumen muestran solo el nombre de la tienda; Ventas x Vendedor muestra codigo-nombre ordenado por codigo.
+Reportes - Cierre Contabilidad (y con Tipo Doc.): si un documento se paga con dos tarjetas distintas salen dos
+lineas, como en VyV (antes se sumaban en una).
+Reportes - Cierre Caja y Cierre Contabilidad: la tienda sale con el nombre de RPS.STORE como en el SP de VyV, y el
+detalle de tarjeta de credito incluye la marca (ej. (Crédito) MasterCard-8646-3-Aut:763445).
+Reportes - Ventas x Producto: cuadro resumen con los 20 productos mas vendidos entre todas las tiendas (codigo,
+cantidad y monto), como el cuadro final del reporte de VyV.
+Reportes - Ventas x Medio de Pago: mismo formato que VyV, una linea por tienda (Nro y Tienda) con el Total y el monto
+y % de Efectivo, Credito, Debito y Giftcard de cada periodo, y la comparacion por medio de pago al final.
 
 Version 1.2 (17-12-2026)
 Reportes - Sabana: mismas columnas y orden que la Sabana de VyV (vyv_rptSabana.rpt): Num. Tienda, Nombre Tienda,

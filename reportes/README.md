@@ -135,10 +135,10 @@ Diferencias con VyV:
   - Libro Ventas: IVA = ROUND(total / 1,19 × 0,19), Neto = total − IVA, cliente "apellido nombre", tienda "código-nombre"
     (ej. J009-LEVIS PLAZA OESTE) ordenada por código como en VyV (igual en Ventas x Vendedor), orden por folio,
     sin tipos que empiezan con "0" y cuadro resumen con folio desde / hasta.
-  - Tienda: Cierre Caja, Ventas x Producto y los reportes de Vendedor x Día muestran solo el nombre (@Tienda =
+  - Tienda: Cierres (nombre de RPS.STORE, como el SP), Ventas x Producto y los reportes de Vendedor x Día muestran solo el nombre (@Tienda =
     STORE_NAME); Arqueo y Medio de Pago, número y nombre.
-  - Ventas x Producto: descripción desde `DESCRIPTION2` (en Levi's `DESCRIPTION1` repite el código), color y talla.
-  - Ventas x Medio de Pago: Efectivo, Crédito, Débito y Giftcard por tienda, % de participación y comparación
+  - Ventas x Producto: descripción desde `DESCRIPTION2` (en Levi's `DESCRIPTION1` repite el código), color y talla, y al final los 20 productos más vendidos.
+  - Ventas x Medio de Pago: una línea por tienda (Nro, Tienda) con Total, Efectivo, Crédito, Débito y Giftcard por periodo, % de participación y comparación
     `(% P2 / % P1 × 100) − 100`.
   - Acumulado Resumen: una línea por colaborador con lo acumulado del rango.
   - En notas de crédito los pagos siempre restan.

@@ -37,6 +37,10 @@ class ReportesPdf
         $this->ancho = $horizontal ? 841.89 : 595.28;
         $this->alto = $horizontal ? 595.28 : 841.89;
         $this->meta = $meta;
+        // letra de la tabla mas chica en reportes con muchas columnas (ej: Ventas x Medio de Pago)
+        if (!empty($rep['letra_pdf'])) {
+            $this->tam = (float)$rep['letra_pdf'];
+        }
         $this->columnas = $doc['columnas'];
         $this->anchos = $this->calcularAnchos($this->columnas, $this->ancho - 2 * $this->margen);
 

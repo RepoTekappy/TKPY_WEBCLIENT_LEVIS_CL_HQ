@@ -13,6 +13,7 @@
  *   filtros      claves de config/filtros.php, en el orden en que se muestran
  *   formato      formato sugerido al abrir el reporte: pantalla | pdf | excel
  *   orientacion  PDF: P (vertical) | L (horizontal)
+ *   letra_pdf    tamano de letra de la tabla en el PDF (por defecto 7), para reportes con muchas columnas
  *   excel_plano  true -> el Excel lleva solo la tabla (encabezado en la fila 1, sin titulo, filtros, totales ni resumen)
  *   requiere     flags de 'tablas_opcionales' que deben existir para listar el reporte
  *   agrupar      quiebres (con subtotal) -> array('campo' => 'X', 'titulo' => 'Y', 'tipo' => 'fecha')
@@ -26,6 +27,7 @@
  *                total: true -> suma en subtotales y total general
  *   resumen      cuadro final agrupado (o lista de cuadros): array('titulo','por','titulo_por','columnas' => array(...))
  *                columna: 'CAMPO' (suma) o array('campo','titulo','tipo','calculo' => suma|contar|min|max)
+ *                ordenar_por + limite: ranking de mayor a menor y solo los N primeros (ej: 20 mas vendidos)
  */
 return array(
 
@@ -151,26 +153,45 @@ return array(
             array('campo' => 'UNIDADES',     'titulo' => 'Cantidad',      'tipo' => 'entero', 'ancho' => 9,  'total' => true),
             array('campo' => 'MONTO',        'titulo' => 'Monto',         'tipo' => 'moneda', 'ancho' => 13, 'total' => true),
         ),
+        // Como el cuadro final del .rpt de VyV: los 20 productos (ALU) mas vendidos entre todas las tiendas
+        'resumen' => array('titulo' => 'Los 20 productos mas vendidos', 'por' => 'ALU', 'titulo_por' => 'Codigo',
+            'ordenar_por' => 'UNIDADES', 'limite' => 20,
+            'columnas' => array('UNIDADES', 'MONTO')),
     ),
 
     'ventas_medio_pago' => array(
         'titulo' => 'Ventas X Medio De Pago', 'grupo' => 'Rep. Base', 'orden' => 7, 'activo' => true, 'tienda' => true,
         'sql' => 'ventas_medio_pago.sql',
         'filtros' => array('SBS', 'TIENDAS', 'PERIODO1', 'PERIODO2'),
-        'formato' => 'pdf', 'orientacion' => 'L',
-        'agrupar' => array(
-            array('campo' => 'TIENDA', 'titulo' => 'Tienda'),
-        ),
+        'formato' => 'pdf', 'orientacion' => 'L', 'letra_pdf' => 5.3,
+        // Como vyv_rptVentasPagos.rpt: una linea por tienda (Nro, Tienda), por periodo el Total y el monto y % de
+        // cada medio de pago, y al final la comparacion P1 vs P2 de cada medio (%)
         'columnas' => array(
-            array('campo' => 'MEDIO_PAGO',  'titulo' => 'Medio de pago',     'tipo' => 'texto',      'ancho' => 26),
-            array('campo' => 'MONTO_P1',    'titulo' => 'Total periodo 1',   'tipo' => 'moneda',     'ancho' => 16, 'total' => true),
-            array('campo' => 'PART_P1',     'titulo' => '% periodo 1',       'tipo' => 'porcentaje', 'ancho' => 11),
-            array('campo' => 'MONTO_P2',    'titulo' => 'Total periodo 2',   'tipo' => 'moneda',     'ancho' => 16, 'total' => true),
-            array('campo' => 'PART_P2',     'titulo' => '% periodo 2',       'tipo' => 'porcentaje', 'ancho' => 11),
-            array('campo' => 'COMPARACION', 'titulo' => 'Comparacion P1 vs P2 %', 'tipo' => 'porcentaje', 'ancho' => 16),
+            array('campo' => 'NRO',           'titulo' => 'Nro',             'tipo' => 'numero', 'ancho' => 5),
+            array('campo' => 'TIENDA',        'titulo' => 'Tienda',          'tipo' => 'texto',  'ancho' => 27),
+            array('campo' => 'TOTAL_P1',    'titulo' => 'Total P1',      'tipo' => 'moneda', 'ancho' => 12, 'total' => true),
+            array('campo' => 'EFECTIVO_P1', 'titulo' => 'Efect. P1',   'tipo' => 'moneda', 'ancho' => 11, 'total' => true),
+            array('campo' => 'PART_EF_P1',  'titulo' => '%Ef P1',      'tipo' => 'porcentaje', 'ancho' => 10),
+            array('campo' => 'CREDITO_P1',  'titulo' => 'Cred. P1',    'tipo' => 'moneda', 'ancho' => 12, 'total' => true),
+            array('campo' => 'PART_CR_P1',  'titulo' => '%Cr P1',      'tipo' => 'porcentaje', 'ancho' => 10),
+            array('campo' => 'DEBITO_P1',   'titulo' => 'Deb. P1',     'tipo' => 'moneda', 'ancho' => 12, 'total' => true),
+            array('campo' => 'PART_DE_P1',  'titulo' => '%Db P1',      'tipo' => 'porcentaje', 'ancho' => 10),
+            array('campo' => 'GIFTCARD_P1', 'titulo' => 'Gift. P1',   'tipo' => 'moneda', 'ancho' => 10, 'total' => true),
+            array('campo' => 'PART_GC_P1',  'titulo' => '%Gc P1',      'tipo' => 'porcentaje', 'ancho' => 10),
+            array('campo' => 'TOTAL_P2',    'titulo' => 'Total P2',      'tipo' => 'moneda', 'ancho' => 12, 'total' => true),
+            array('campo' => 'EFECTIVO_P2', 'titulo' => 'Efect. P2',   'tipo' => 'moneda', 'ancho' => 11, 'total' => true),
+            array('campo' => 'PART_EF_P2',  'titulo' => '%Ef P2',      'tipo' => 'porcentaje', 'ancho' => 10),
+            array('campo' => 'CREDITO_P2',  'titulo' => 'Cred. P2',    'tipo' => 'moneda', 'ancho' => 12, 'total' => true),
+            array('campo' => 'PART_CR_P2',  'titulo' => '%Cr P2',      'tipo' => 'porcentaje', 'ancho' => 10),
+            array('campo' => 'DEBITO_P2',   'titulo' => 'Deb. P2',     'tipo' => 'moneda', 'ancho' => 12, 'total' => true),
+            array('campo' => 'PART_DE_P2',  'titulo' => '%Db P2',      'tipo' => 'porcentaje', 'ancho' => 10),
+            array('campo' => 'GIFTCARD_P2', 'titulo' => 'Gift. P2',   'tipo' => 'moneda', 'ancho' => 10, 'total' => true),
+            array('campo' => 'PART_GC_P2',  'titulo' => '%Gc P2',      'tipo' => 'porcentaje', 'ancho' => 10),
+            array('campo' => 'COMP_EF',       'titulo' => 'Comp Ef', 'tipo' => 'porcentaje', 'ancho' => 11),
+            array('campo' => 'COMP_CR',       'titulo' => 'Comp Cr', 'tipo' => 'porcentaje', 'ancho' => 11),
+            array('campo' => 'COMP_DE',       'titulo' => 'Comp Db', 'tipo' => 'porcentaje', 'ancho' => 11),
+            array('campo' => 'COMP_GC',       'titulo' => 'Comp Gc', 'tipo' => 'porcentaje', 'ancho' => 11),
         ),
-        'resumen' => array('titulo' => 'Resumen por medio de pago', 'por' => 'MEDIO_PAGO',
-            'columnas' => array('MONTO_P1', 'MONTO_P2')),
     ),
 
     'ventas_vendedor_dia' => array(

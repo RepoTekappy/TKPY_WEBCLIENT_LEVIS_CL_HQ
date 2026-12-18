@@ -98,6 +98,8 @@ class ReportesLayout
      *   columnas: 'CAMPO' (suma, toma titulo/tipo de la columna del reporte) o
      *             array('campo','titulo','tipo','calculo' => suma | contar | min | max)
      *             contar = cantidad de valores distintos del campo (ej: documentos distintos).
+     *   ordenar_por (opcional): columna del cuadro por la que se ordena de mayor a menor (si no, orden natural)
+     *   limite (opcional): deja solo los N primeros (ej: los 20 productos mas vendidos); el total es el de esos N.
      */
     private static function resumenes(array $rep, array $filas)
     {
@@ -172,10 +174,39 @@ class ReportesLayout
         // Orden natural: "2 - Tienda" antes que "10 - Tienda" (antes se ordenaba como texto)
         ksort($datos, SORT_NATURAL);
 
+        // Ranking: de mayor a menor por una columna del cuadro (a igual valor, orden natural del campo)
+        if (!empty($def['ordenar_por']) && isset($calc[$def['ordenar_por']])) {
+            $ord = $def['ordenar_por'];
+            $valor = array();
+            foreach ($datos as $k => $acc) {
+                $vr = self::valoresResumen($acc, $calc);
+                $valor[(string)$k] = (float)$vr[$ord];
+            }
+            uksort($datos, function ($a, $b) use ($valor) {
+                $va = $valor[(string)$a];
+                $vb = $valor[(string)$b];
+                return $va == $vb ? strnatcmp((string)$a, (string)$b) : ($va > $vb ? -1 : 1);
+            });
+        }
+        // Solo los N primeros; el total del cuadro es el de esas N lineas (como el resumen de VyV)
+        if (!empty($def['limite']) && count($datos) > (int)$def['limite']) {
+            $datos = array_slice($datos, 0, (int)$def['limite'], true);
+            $total = array();
+            foreach ($filas as $f) {
+                $k = isset($f[$por]) ? (string)$f[$por] : '';
+                if (!isset($datos[$k])) {
+                    continue;
+                }
+                foreach ($calc as $clave => $tipo) {
+                    self::acumular($total, $clave, $tipo, isset($f[$origen[$clave]]) ? $f[$origen[$clave]] : null);
+                }
+            }
+        }
+
         $lineas = array();
         foreach ($datos as $k => $acc) {
             $vals = self::valoresResumen($acc, $calc);
-            $vals[$por] = $k;
+            $vals[$por] = (string)$k;
             $lineas[] = array('tipo' => 'fila', 'valores' => $vals);
         }
         $lineas[] = array('tipo' => 'total', 'texto' => isset($def['texto_total']) ? $def['texto_total'] : 'Total',
