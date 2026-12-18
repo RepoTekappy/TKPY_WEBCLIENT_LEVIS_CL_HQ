@@ -404,12 +404,13 @@ return array(
         'filtros' => array('SBS', 'TIENDAS', 'FECHA'),
         'formato' => 'excel', 'orientacion' => 'L',
         // Mismas columnas y orden que vyv_rptSelfCheckout.rpt (igual a la Sabana) y en Excel solo la tabla
+        // Folio como texto, igual que el Excel de VyV y la Sabana (BUSCARV contra folios en texto).
         'excel_plano' => true,
         'columnas' => array(
             array('campo' => 'NUM_TIENDA',       'titulo' => 'Num. Tienda',      'tipo' => 'numero',    'ancho' => 6),
             array('campo' => 'NOMBRE_TIENDA',    'titulo' => 'Nombre Tienda',    'tipo' => 'texto',     'ancho' => 14),
             array('campo' => 'TIPO_DOC',         'titulo' => 'Tipo Documento',   'tipo' => 'texto',     'ancho' => 14),
-            array('campo' => 'FOLIO',            'titulo' => 'Folio',            'tipo' => 'numero',    'ancho' => 9),
+            array('campo' => 'FOLIO',            'titulo' => 'Folio',            'tipo' => 'texto',     'ancho' => 9),
             array('campo' => 'FECHA_HORA',       'titulo' => 'Fecha',            'tipo' => 'fechahora', 'ancho' => 13),
             array('campo' => 'RUT_CLIENTE',      'titulo' => 'RUT Cliente',      'tipo' => 'texto',     'ancho' => 10),
             array('campo' => 'NOMBRE_CLIENTE',   'titulo' => 'Nombre Cliente',   'tipo' => 'texto',     'ancho' => 12),

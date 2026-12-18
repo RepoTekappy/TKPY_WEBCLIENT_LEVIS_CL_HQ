@@ -1,5 +1,5 @@
 Version 1.3 (18-12-2026)
-Reportes - Sabana: el Folio vuelve a ir como texto en el Excel, igual que en la Sabana de VyV, para que BUSCARV
+Reportes - Sabana y Self Checkout: el Folio vuelve a ir como texto en el Excel, igual que en VyV, para que BUSCARV
 siga funcionando contra las planillas de los usuarios (folio en texto). El resto de los reportes sigue con el folio
 como numero.
 
