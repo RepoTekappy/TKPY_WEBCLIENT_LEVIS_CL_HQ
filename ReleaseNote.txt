@@ -1,9 +1,10 @@
 Version 1.3 (18-12-2026)
 Reportes - Sabana y Self Checkout: el Folio vuelve a ir como texto en el Excel, igual que en VyV, para que BUSCARV
-siga funcionando contra las planillas de los usuarios (folio en texto). El resto de los reportes sigue con el folio
-como numero.
+siga funcionando contra las planillas de los usuarios (folio en texto).
 Reportes - cuadros resumen por tienda (Click & Collect, Notas de Credito): tiendas en orden numerico (2, 5, 10...);
 antes se ordenaban como texto (10 antes que 2).
+Reportes: los folios y numeros de documento van como texto en el Excel de todos los reportes (Cierres, Libro
+Ventas, Arqueo, Notas de Credito, Click & Collect, Sabana, Self Checkout), igual que en VyV.
 
 Version 1.2 (17-12-2026)
 Reportes - Sabana: mismas columnas y orden que la Sabana de VyV (vyv_rptSabana.rpt): Num. Tienda, Nombre Tienda,

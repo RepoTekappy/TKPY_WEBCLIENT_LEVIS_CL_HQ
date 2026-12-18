@@ -19,7 +19,9 @@
  *                'campos' => array('A','B') arma la etiqueta "A - B"
  *   columnas     array('campo','titulo','tipo','ancho','total')
  *                tipo: texto | numero | entero | moneda | decimal | porcentaje | fecha | fechahora | hora
- *                      (numero: folios y codigos; en Excel van como numero sin separador de miles)
+ *                      (numero: codigos como el N° de tienda; en Excel van como numero sin separador de miles.
+ *                       Los folios van siempre como texto, igual que en los Excel de VyV, para que BUSCARV
+ *                       funcione contra las planillas de los usuarios)
  *                ancho: peso relativo del ancho de la columna (PDF y Excel)
  *                total: true -> suma en subtotales y total general
  *   resumen      cuadro final agrupado (o lista de cuadros): array('titulo','por','titulo_por','columnas' => array(...))
@@ -35,7 +37,7 @@ return array(
         // Mismas columnas y orden que vyv_rptCierreContabilidad.rpt (una linea por documento y medio de pago)
         'columnas' => array(
             array('campo' => 'FECHA',        'titulo' => 'Fecha',        'tipo' => 'fecha',  'ancho' => 9),
-            array('campo' => 'FOLIO',        'titulo' => 'N° Boleta',    'tipo' => 'numero', 'ancho' => 9),
+            array('campo' => 'FOLIO',        'titulo' => 'N° Boleta',    'tipo' => 'texto',  'ancho' => 9),
             array('campo' => 'CLIENTE',      'titulo' => 'Cliente',      'tipo' => 'texto',  'ancho' => 18),
             array('campo' => 'MEDIO_PAGO',   'titulo' => 'M. Pago',      'tipo' => 'texto',  'ancho' => 14),
             array('campo' => 'MONTO_PAGADO', 'titulo' => 'Monto Pagado', 'tipo' => 'moneda', 'ancho' => 10, 'total' => true),
@@ -60,7 +62,7 @@ return array(
         'columnas' => array(
             array('campo' => 'FECHA',        'titulo' => 'Fecha',        'tipo' => 'fecha',  'ancho' => 9),
             array('campo' => 'TIPO_DOC',     'titulo' => 'Tpo',          'tipo' => 'texto',  'ancho' => 13),
-            array('campo' => 'FOLIO',        'titulo' => 'N° Boleta',    'tipo' => 'numero', 'ancho' => 9),
+            array('campo' => 'FOLIO',        'titulo' => 'N° Boleta',    'tipo' => 'texto',  'ancho' => 9),
             array('campo' => 'CLIENTE',      'titulo' => 'Cliente',      'tipo' => 'texto',  'ancho' => 16),
             array('campo' => 'MEDIO_PAGO',   'titulo' => 'M. Pago',      'tipo' => 'texto',  'ancho' => 13),
             array('campo' => 'MONTO_PAGADO', 'titulo' => 'Monto Pagado', 'tipo' => 'moneda', 'ancho' => 10, 'total' => true),
@@ -90,7 +92,7 @@ return array(
         'columnas' => array(
             array('campo' => 'FECHA_HORA',  'titulo' => 'Hora',          'tipo' => 'hora',   'ancho' => 7),
             array('campo' => 'TIPO_DOC',    'titulo' => 'Documento',     'tipo' => 'texto',  'ancho' => 14),
-            array('campo' => 'FOLIO',       'titulo' => 'Folio',         'tipo' => 'numero',  'ancho' => 9),
+            array('campo' => 'FOLIO',       'titulo' => 'Folio',         'tipo' => 'texto',   'ancho' => 9),
             array('campo' => 'CLIENTE',     'titulo' => 'Cliente',       'tipo' => 'texto',  'ancho' => 17),
             array('campo' => 'RUT_CLIENTE', 'titulo' => 'RUT',           'tipo' => 'texto',  'ancho' => 10),
             array('campo' => 'MEDIO_PAGO',  'titulo' => 'Medio de pago', 'tipo' => 'texto',  'ancho' => 15),
@@ -116,7 +118,7 @@ return array(
             array('campo' => 'TIPO_DOC', 'titulo' => 'Tipo documento'),
         ),
         'columnas' => array(
-            array('campo' => 'FOLIO',       'titulo' => 'N° documento',      'tipo' => 'numero',     'ancho' => 11),
+            array('campo' => 'FOLIO',       'titulo' => 'N° documento',      'tipo' => 'texto',      'ancho' => 11),
             array('campo' => 'FECHA_HORA',  'titulo' => 'Fecha documento',   'tipo' => 'fechahora', 'ancho' => 14),
             array('campo' => 'RUT_CLIENTE', 'titulo' => 'RUT cliente',       'tipo' => 'texto',     'ancho' => 11),
             array('campo' => 'CLIENTE',     'titulo' => 'Nombre o razon social', 'tipo' => 'texto', 'ancho' => 28),
@@ -233,7 +235,7 @@ return array(
         'columnas' => array(
             array('campo' => 'FECHA_HORA',   'titulo' => 'Fecha',         'tipo' => 'fechahora', 'ancho' => 13),
             array('campo' => 'TIPO_DOC',     'titulo' => 'Tipo doc.',     'tipo' => 'texto',     'ancho' => 14),
-            array('campo' => 'FOLIO',        'titulo' => 'Folio',         'tipo' => 'numero',     'ancho' => 9),
+            array('campo' => 'FOLIO',        'titulo' => 'Folio',         'tipo' => 'texto',      'ancho' => 9),
             array('campo' => 'VENDEDOR',     'titulo' => 'Vendedor',      'tipo' => 'texto',     'ancho' => 18),
             array('campo' => 'MEDIO_PAGO',   'titulo' => 'Medio de pago', 'tipo' => 'texto',     'ancho' => 14),
             array('campo' => 'DETALLE_PAGO', 'titulo' => 'Detalle pago',  'tipo' => 'texto',     'ancho' => 22),
@@ -306,10 +308,10 @@ return array(
         ),
         'columnas' => array(
             array('campo' => 'TIPO_DOC',          'titulo' => 'Tipo Documento', 'tipo' => 'texto',     'ancho' => 13),
-            array('campo' => 'NUMERO_DOC',        'titulo' => 'Folio',          'tipo' => 'numero',    'ancho' => 8),
+            array('campo' => 'NUMERO_DOC',        'titulo' => 'Folio',          'tipo' => 'texto',     'ancho' => 8),
             array('campo' => 'FECHA_HORA',        'titulo' => 'Fecha',          'tipo' => 'fechahora', 'ancho' => 12),
             array('campo' => 'TIPO_DOC_ORIGEN',   'titulo' => 'Tipo Doc. Ori.', 'tipo' => 'texto',     'ancho' => 13),
-            array('campo' => 'NUMERO_DOC_ORIGEN', 'titulo' => 'Folio Ori.',     'tipo' => 'numero',    'ancho' => 8),
+            array('campo' => 'NUMERO_DOC_ORIGEN', 'titulo' => 'Folio Ori.',     'tipo' => 'texto',     'ancho' => 8),
             array('campo' => 'ID_ECOMM',          'titulo' => 'Id. Ecomm.',     'tipo' => 'texto',     'ancho' => 10),
             array('campo' => 'RUT_CLIENTE',       'titulo' => 'RUT',            'tipo' => 'texto',     'ancho' => 10),
             array('campo' => 'CLIENTE',           'titulo' => 'Nombre o Razón Social', 'tipo' => 'texto', 'ancho' => 17),
@@ -335,7 +337,7 @@ return array(
         ),
         'columnas' => array(
             array('campo' => 'FECHA_HORA',  'titulo' => 'Fecha',          'tipo' => 'fechahora', 'ancho' => 13),
-            array('campo' => 'NUMERO_DOC',  'titulo' => 'Folio',          'tipo' => 'numero',    'ancho' => 9),
+            array('campo' => 'NUMERO_DOC',  'titulo' => 'Folio',          'tipo' => 'texto',     'ancho' => 9),
             array('campo' => 'CLIENTE',     'titulo' => 'Nombre Cliente', 'tipo' => 'texto',     'ancho' => 20),
             array('campo' => 'RUT_CLIENTE', 'titulo' => 'RUT Cliente',    'tipo' => 'texto',     'ancho' => 11),
             array('campo' => 'PEDIDO',      'titulo' => 'Pedido',         'tipo' => 'texto',     'ancho' => 14),
@@ -359,8 +361,6 @@ return array(
         // para usarla directo con BUSCARV / tablas dinamicas.
         'excel_plano' => true,
         // Mismas columnas y orden que vyv_rptSabana.rpt
-        // Folio como texto, igual que el Excel de VyV: las planillas de los usuarios cruzan con BUSCARV
-        // contra folios en texto y Excel no encuentra un numero buscando un texto (ni al reves).
         'columnas' => array(
             array('campo' => 'NUM_TIENDA',       'titulo' => 'Num. Tienda',      'tipo' => 'numero',    'ancho' => 6),
             array('campo' => 'NOMBRE_TIENDA',    'titulo' => 'Nombre Tienda',    'tipo' => 'texto',     'ancho' => 14),
@@ -404,7 +404,6 @@ return array(
         'filtros' => array('SBS', 'TIENDAS', 'FECHA'),
         'formato' => 'excel', 'orientacion' => 'L',
         // Mismas columnas y orden que vyv_rptSelfCheckout.rpt (igual a la Sabana) y en Excel solo la tabla
-        // Folio como texto, igual que el Excel de VyV y la Sabana (BUSCARV contra folios en texto).
         'excel_plano' => true,
         'columnas' => array(
             array('campo' => 'NUM_TIENDA',       'titulo' => 'Num. Tienda',      'tipo' => 'numero',    'ancho' => 6),
