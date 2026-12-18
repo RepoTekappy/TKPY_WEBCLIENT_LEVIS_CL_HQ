@@ -17,6 +17,8 @@ Reportes - Ventas x Producto: cuadro resumen con los 20 productos mas vendidos e
 cantidad y monto), como el cuadro final del reporte de VyV.
 Reportes - Ventas x Medio de Pago: mismo formato que VyV, una linea por tienda (Nro y Tienda) con el Total y el monto
 y % de Efectivo, Credito, Debito y Giftcard de cada periodo, y la comparacion por medio de pago al final.
+Reportes - Ventas Vendedor x Dia Acumulado: en el Excel las columnas del colaborador se llaman Colaborador y Nombre
+(antes Colaborador 1 y Colaborador 2).
 
 Version 1.2 (17-12-2026)
 Reportes - Sabana: mismas columnas y orden que la Sabana de VyV (vyv_rptSabana.rpt): Num. Tienda, Nombre Tienda,

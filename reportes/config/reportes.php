@@ -17,7 +17,7 @@
  *   excel_plano  true -> el Excel lleva solo la tabla (encabezado en la fila 1, sin titulo, filtros, totales ni resumen)
  *   requiere     flags de 'tablas_opcionales' que deben existir para listar el reporte
  *   agrupar      quiebres (con subtotal) -> array('campo' => 'X', 'titulo' => 'Y', 'tipo' => 'fecha')
- *                'campos' => array('A','B') arma la etiqueta "A - B"
+ *                'campos' => array('A','B') arma la etiqueta "A - B"; 'titulos' => array('X','Y') encabezados en Excel
  *   columnas     array('campo','titulo','tipo','ancho','total')
  *                tipo: texto | numero | entero | moneda | decimal | porcentaje | fecha | fechahora | hora
  *                      (numero: codigos como el N° de tienda; en Excel van como numero sin separador de miles.
@@ -277,7 +277,8 @@ return array(
         'formato' => 'pdf', 'orientacion' => 'L',
         'agrupar' => array(
             array('campo' => 'TIENDA',   'titulo' => 'Tienda'),
-            array('campo' => 'VENDEDOR', 'titulo' => 'Colaborador', 'campos' => array('VENDEDOR', 'NOMBRE_VENDEDOR')),
+            array('campo' => 'VENDEDOR', 'titulo' => 'Colaborador', 'campos' => array('VENDEDOR', 'NOMBRE_VENDEDOR'),
+                  'titulos' => array('Colaborador', 'Nombre')),
         ),
         // Mismas columnas y orden que vyv_rptVentasXVendedorDiaAcumulado.rpt (colaborador en el quiebre)
         'columnas' => array(

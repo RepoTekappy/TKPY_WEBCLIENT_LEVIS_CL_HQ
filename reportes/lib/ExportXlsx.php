@@ -25,7 +25,12 @@ class ReportesXlsx
                         continue;
                     }
                     $tipo = isset($g['tipo']) ? $g['tipo'] : 'texto';
-                    $titulo = count($campos) > 1 ? $g['titulo'] . ' ' . ($i + 1) : $g['titulo'];
+                    // 'titulos' da el encabezado de cada campo de un quiebre de varios campos (ej: Colaborador, Nombre)
+                    if (isset($g['titulos'][$i])) {
+                        $titulo = $g['titulos'][$i];
+                    } else {
+                        $titulo = count($campos) > 1 ? $g['titulo'] . ' ' . ($i + 1) : $g['titulo'];
+                    }
                     foreach ($rep['columnas'] as $rc) {
                         if ($rc['campo'] === $c) {
                             $titulo = $rc['titulo'];
