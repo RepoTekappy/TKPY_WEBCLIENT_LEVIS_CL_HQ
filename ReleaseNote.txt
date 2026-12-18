@@ -5,6 +5,10 @@ Reportes - cuadros resumen por tienda (Click & Collect, Notas de Credito): tiend
 antes se ordenaban como texto (10 antes que 2).
 Reportes: los folios y numeros de documento van como texto en el Excel de todos los reportes (Cierres, Libro
 Ventas, Arqueo, Notas de Credito, Click & Collect, Sabana, Self Checkout), igual que en VyV.
+Reportes - Libro Ventas: la tienda se muestra como en VyV, codigo-nombre (ej. J009-LEVIS PLAZA OESTE), y las
+tiendas van ordenadas por ese codigo.
+Reportes - tienda como en cada .rpt de VyV: Cierre Caja, Ventas x Producto, Ventas Vendedor x Dia, Acumulado y
+Acumulado Resumen muestran solo el nombre de la tienda; Ventas x Vendedor muestra codigo-nombre ordenado por codigo.
 
 Version 1.2 (17-12-2026)
 Reportes - Sabana: mismas columnas y orden que la Sabana de VyV (vyv_rptSabana.rpt): Num. Tienda, Nombre Tienda,

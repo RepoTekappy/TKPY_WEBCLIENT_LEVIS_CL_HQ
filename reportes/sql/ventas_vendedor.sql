@@ -3,12 +3,14 @@
 -- El procedimiento original leia tablas RPro9 (CMS.INVOICE_V). Se reescribe sobre las tablas
 -- de Prism (RPS.DOCUMENT) con los mismos criterios de SP_VENTAS_VENDEDOR_DIA, totalizado por
 -- vendedor para el rango y con el % de participacion en la venta de la tienda.
+-- Tienda como en el .rpt de VyV: codigo-nombre (ej. J009-LEVIS PLAZA OESTE), tiendas ordenadas por codigo.
 SELECT x.TIENDA, x.VENDEDOR, x.NOMBRE_VENDEDOR, x.BOLETAS, x.FACTURAS, x.NOTAS_CREDITO,
        x.UNIDADES, x.UNIDAD_PROMEDIO, x.MONTO_PROMEDIO, x.NETO, x.IVA, x.TOTAL,
        CASE WHEN SUM(x.TOTAL) OVER (PARTITION BY x.TIENDA) = 0 THEN 0
             ELSE ROUND(100 * x.TOTAL / SUM(x.TOTAL) OVER (PARTITION BY x.TIENDA), 2)
        END                                                         AS PARTICIPACION
   FROM (SELECT v.store_no,
+               v.codigo_tienda,
                v.tienda                                            AS TIENDA,
                v.vendedor                                          AS VENDEDOR,
                MAX(v.nombre_vendedor)                              AS NOMBRE_VENDEDOR,
@@ -24,7 +26,8 @@ SELECT x.TIENDA, x.VENDEDOR, x.NOMBRE_VENDEDOR, x.BOLETAS, x.FACTURAS, x.NOTAS_C
                ROUND(SUM(v.total - v.total / :FACTOR_IVA))         AS IVA,
                SUM(v.total)                                        AS TOTAL
           FROM (SELECT d.store_no,
-                       d.store_no || ' - ' || d.store_name         AS tienda,
+                       NVL(TO_CHAR(d.store_code), TO_CHAR(d.store_no))  AS codigo_tienda,
+                       NVL(TO_CHAR(d.store_code), TO_CHAR(d.store_no)) || '-' || TO_CHAR(d.store_name) AS tienda,
                        d.employee1_login_name                      AS vendedor,
                        d.employee1_full_name                       AS nombre_vendedor,
                        d.pos_flag1,
@@ -43,6 +46,6 @@ SELECT x.TIENDA, x.VENDEDOR, x.NOMBRE_VENDEDOR, x.BOLETAS, x.FACTURAS, x.NOTAS_C
                    AND d.created_datetime >= TO_DATE(:FECHA_DESDE, 'YYYY-MM-DD')
                    AND d.created_datetime <  TO_DATE(:FECHA_HASTA, 'YYYY-MM-DD') + 1
                ) v
-         GROUP BY v.store_no, v.tienda, v.vendedor
+         GROUP BY v.store_no, v.codigo_tienda, v.tienda, v.vendedor
        ) x
- ORDER BY x.store_no, x.TOTAL DESC
+ ORDER BY x.codigo_tienda, x.store_no, x.TOTAL DESC

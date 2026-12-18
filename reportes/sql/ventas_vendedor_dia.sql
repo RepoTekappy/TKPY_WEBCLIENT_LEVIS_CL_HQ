@@ -3,6 +3,7 @@
 -- Unidades descuentan los productos excluidos (antes funcion REPORTUSER.FUNC_REP_PROD_EXCLUIDOS,
 -- que leia REPORTUSER.TKPY_RP_PROD_EXCLUSION, tabla que solo existe en HQ; ahora la lista de ALU
 -- PRODUCTOS_EXCLUIDOS de config.php, ej: bolsas).
+-- Tienda como en el .rpt de VyV: solo el nombre de la tienda (@Tienda = STORE_NAME); se ordena por numero de tienda.
 SELECT v.tienda                                                    AS TIENDA,
        v.fecha                                                     AS FECHA,
        v.vendedor                                                  AS VENDEDOR,
@@ -19,7 +20,7 @@ SELECT v.tienda                                                    AS TIENDA,
        ROUND(SUM(v.total - v.total / :FACTOR_IVA))                 AS IVA,
        SUM(v.total)                                                AS TOTAL
   FROM (SELECT d.store_no,
-               d.store_no || ' - ' || d.store_name                 AS tienda,
+               TO_CHAR(d.store_name)                               AS tienda,
                TRUNC(d.created_datetime)                           AS fecha,
                d.employee1_login_name                              AS vendedor,
                d.employee1_full_name                               AS nombre_vendedor,

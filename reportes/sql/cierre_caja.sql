@@ -6,6 +6,7 @@
 --     GiftCard, Central Credit, Cheque; el resto con el nombre del pago en Prism
 --   * detalle de tarjeta (@det_tarjeta) y Neto / IVA por pago = monto / (1 + % impuesto del documento)
 -- En notas de credito el pago siempre resta.
+-- Tienda como en el .rpt de VyV: solo el nombre de la tienda (@Tienda = STORE_NAME); se ordena por numero de tienda.
 SELECT x.TIENDA, x.FECHA, x.FECHA_HORA, x.TIPO_DOC, x.FOLIO, x.RUT_CLIENTE, x.CLIENTE,
        x.MEDIO_PAGO, x.DET_TARJETA,
        x.MONTO / (1 + x.TASA / 100)                                AS NETO,
@@ -16,7 +17,7 @@ SELECT x.TIENDA, x.FECHA, x.FECHA_HORA, x.TIPO_DOC, x.FOLIO, x.RUT_CLIENTE, x.CL
                SUM(v.monto)                                        AS MONTO,
                MIN(v.tender_pos)                                   AS tender_pos
           FROM (SELECT d.store_no,
-                       d.store_no || ' - ' || d.store_name         AS TIENDA,
+                       TO_CHAR(d.store_name)                       AS TIENDA,
                        TRUNC(d.created_datetime)                   AS FECHA,
                        d.created_datetime                          AS FECHA_HORA,
                        d.pos_flag1                                 AS TIPO_DOC,

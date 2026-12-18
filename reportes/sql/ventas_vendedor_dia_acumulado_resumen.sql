@@ -3,6 +3,7 @@
 -- Igual que el .rpt: una linea por tienda y colaborador con lo acumulado en todo el rango de fechas
 -- (facturas, boletas, notas de credito, ticket promedio, unidades por ticket, unidades, neto, IVA y total).
 -- Unidades descuentan los productos excluidos (FUNC_REP_PROD_EXCLUIDOS) de config.php (PRODUCTOS_EXCLUIDOS).
+-- Tienda como en el .rpt de VyV: solo el nombre de la tienda (@Tienda = STORE_NAME); se ordena por numero de tienda.
 SELECT v.tienda                                                    AS TIENDA,
        v.vendedor                                                  AS VENDEDOR,
        MAX(v.nombre_vendedor)                                      AS NOMBRE_VENDEDOR,
@@ -18,7 +19,7 @@ SELECT v.tienda                                                    AS TIENDA,
        ROUND(SUM(v.total - v.total / :FACTOR_IVA))                 AS IVA,
        SUM(v.total)                                                AS TOTAL
   FROM (SELECT d.store_no,
-               d.store_no || ' - ' || d.store_name                 AS tienda,
+               TO_CHAR(d.store_name)                               AS tienda,
                d.employee1_login_name                              AS vendedor,
                d.employee1_full_name                               AS nombre_vendedor,
                d.pos_flag1,

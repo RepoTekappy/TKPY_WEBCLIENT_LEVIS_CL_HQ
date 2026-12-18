@@ -132,8 +132,11 @@ Diferencias con VyV:
     y PYAON con su nombre (CornerShop, Rappi, ...). El resto con el nombre del pago en Prism.
   - Cierre Caja: una línea por documento y medio de pago, Neto/IVA = monto / (1 + % impuesto), cantidad de documentos.
   - Arqueo Caja: detalle "Tarjeta Visa Nro: 1234" / "Tarjeta de Débito Nro: 1234" y cuadros Documentos y Pagos.
-  - Libro Ventas: IVA = ROUND(total / 1,19 × 0,19), Neto = total − IVA, cliente "apellido nombre", orden por folio,
+  - Libro Ventas: IVA = ROUND(total / 1,19 × 0,19), Neto = total − IVA, cliente "apellido nombre", tienda "código-nombre"
+    (ej. J009-LEVIS PLAZA OESTE) ordenada por código como en VyV (igual en Ventas x Vendedor), orden por folio,
     sin tipos que empiezan con "0" y cuadro resumen con folio desde / hasta.
+  - Tienda: Cierre Caja, Ventas x Producto y los reportes de Vendedor x Día muestran solo el nombre (@Tienda =
+    STORE_NAME); Arqueo y Medio de Pago, número y nombre.
   - Ventas x Producto: descripción desde `DESCRIPTION2` (en Levi's `DESCRIPTION1` repite el código), color y talla.
   - Ventas x Medio de Pago: Efectivo, Crédito, Débito y Giftcard por tienda, % de participación y comparación
     `(% P2 / % P1 × 100) − 100`.

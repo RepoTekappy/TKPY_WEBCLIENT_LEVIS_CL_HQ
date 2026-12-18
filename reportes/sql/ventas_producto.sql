@@ -4,7 +4,8 @@
 -- las tablas de Prism (RPS.DOCUMENT / RPS.DOCUMENT_ITEM). Igual que el .rpt: una linea por producto (ALU)
 -- con Descripcion, Color y Talla, ordenado por ALU. En Levi's la descripcion del producto esta en
 -- DESCRIPTION2. Unidades y monto netos de devoluciones. Filtros opcionales de caja y RUT de cliente excluido.
-SELECT d.store_no || ' - ' || d.store_name                         AS TIENDA,
+-- Tienda como en el .rpt de VyV: solo el nombre de la tienda (@Tienda = STORE_NAME); se ordena por numero de tienda.
+SELECT TO_CHAR(d.store_name)                                       AS TIENDA,
        TO_CHAR(di.alu)                                             AS ALU,
        MAX(TO_CHAR(i.description2))                                AS DESCRIPCION,
        MAX(TO_CHAR(i.attribute))                                   AS COLOR,

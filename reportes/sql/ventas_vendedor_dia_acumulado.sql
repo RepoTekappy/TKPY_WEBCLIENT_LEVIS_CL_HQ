@@ -3,6 +3,7 @@
 -- Igual que el .rpt: mismas lineas que Ventas Vendedor x Dia (una por tienda, dia y colaborador) pero agrupadas
 -- por colaborador, con Fecha, Factura, Boleta, Notas Cred., Ticket promedio (monto y unidad), Unidades, Neto,
 -- IVA y Total, y el total de cada colaborador.
+-- Tienda como en el .rpt de VyV: solo el nombre de la tienda (@Tienda = STORE_NAME); se ordena por numero de tienda.
 SELECT v.tienda                                                    AS TIENDA,
        v.fecha                                                     AS FECHA,
        v.vendedor                                                  AS VENDEDOR,
@@ -19,7 +20,7 @@ SELECT v.tienda                                                    AS TIENDA,
        ROUND(SUM(v.total - v.total / :FACTOR_IVA))                 AS IVA,
        SUM(v.total)                                                AS TOTAL
   FROM (SELECT d.store_no,
-               d.store_no || ' - ' || d.store_name                 AS tienda,
+               TO_CHAR(d.store_name)                               AS tienda,
                TRUNC(d.created_datetime)                           AS fecha,
                d.employee1_login_name                              AS vendedor,
                d.employee1_full_name                               AS nombre_vendedor,
