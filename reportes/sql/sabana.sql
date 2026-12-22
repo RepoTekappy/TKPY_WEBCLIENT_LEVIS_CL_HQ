@@ -5,6 +5,7 @@
 -- RUT_EMPLEADO: si el documento lo hizo el empleado generico (constante EMPLEADO_GENERICO_SID)
 -- se busca el empleado por login; si no, por SID; si no se encuentra se usa la tabla opcional
 -- EMPLOYEE_SABANA y, en ultimo caso, el login.
+-- Diferencia con VyV: no incluye las ventas de giftcard (00 GIFTCARD), que van en ventas_giftcard.sql.
 SELECT i1.store_no                                                 AS NUM_TIENDA,
        i1.store_name                                               AS NOMBRE_TIENDA,
        i1.pos_flag1                                                AS TIPO_DOC,
@@ -42,6 +43,8 @@ SELECT i1.store_no                                                 AS NUM_TIENDA
  WHERE i1.status = 4
    AND i1.doc_no > 0
    AND i1.store_no > 0
+   -- NVL: los documentos sin tipo (POS_FLAG1 nulo) se mantienen
+   AND NVL(TRIM(i1.pos_flag1), '-') <> '00 GIFTCARD'
    AND i1.sbs_no = :SBS
    AND i1.store_no IN (:TIENDAS)
    AND i1.created_datetime >= TO_DATE(:FECHA_DESDE, 'YYYY-MM-DD')

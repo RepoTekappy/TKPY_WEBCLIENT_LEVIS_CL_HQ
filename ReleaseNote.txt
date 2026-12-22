@@ -1,3 +1,6 @@
+Version 1.5 (22-12-2026)
+Reportes - Sabana: ya no incluye las ventas de giftcard (00 GIFTCARD), que ahora van en el reporte Ventas Giftcard.
+
 Version 1.4 (22-12-2026)
 Reportes - nuevo reporte Ventas Giftcard (solo HQ): igual a la Sabana pero solo con los documentos 00 GIFTCARD, sin
 Folio, Unidades, IVA ni NETO porque estas ventas no los tienen. No incluye los retractos (01 GIFTCARD RETRACTO).

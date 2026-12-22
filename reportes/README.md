@@ -114,7 +114,7 @@ marcado con `<<AQUI>>` y los valores de los binds. Al usuario solo se le muestra
 | Ventas Vendedor x Día Acumulado Resumen | `SP_VENTAS_VENDEDOR_DIA` | |
 | Notas de Crédito | `SP_REPORTE_NOTA_CREDITO` | |
 | Click & Collect | `SP_REPORTE_CC` | Tiendas C&C en `constantes.TIENDAS_CC` |
-| Sábana | `SP_REPORTE_SABANA` | Solo Excel (tabla plana). Usa `REPORTUSER.EMPLOYEE_SABANA` si existe |
+| Sábana | `SP_REPORTE_SABANA` | Solo Excel (tabla plana). Usa `REPORTUSER.EMPLOYEE_SABANA` si existe. No incluye `00 GIFTCARD` (van en Ventas Giftcard) |
 | Ventas Giftcard | (nuevo) | Como la Sábana, solo documentos `00 GIFTCARD` y sin Folio, Unidades, IVA ni NETO. Excel (tabla plana) |
 | Clientes E-Receipt | `SP_REPORTE_CLI_ERECEIPT` | Excel (tabla plana) |
 | Self Checkout | `SP_REPORTE_SELFCHECKOUT` | Solo Excel (tabla plana) |
