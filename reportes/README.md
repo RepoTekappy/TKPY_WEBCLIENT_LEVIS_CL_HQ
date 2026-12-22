@@ -31,7 +31,7 @@ Excepción: `TIENDAS_CC` (tiendas que emiten Click & Collect, constante en `conf
 Reportes de tienda: Cierre Caja, Libro Ventas, Ventas X Producto, Ventas X Medio De Pago, Ventas Vendedor X Dia,
 Ventas X Vendedor, Arqueo Caja, Ventas Vendedor X Dia Acumulado Resumen, Notas De Crédito, Clientes E-Receipt y
 Self Checkout. Solo HQ: Cierre Contabilidad, Cierre Contabilidad Con Tipo Doc., Ventas Vendedor X Dia Acumulado,
-Click & Collect, Sabana y Descuento Funcionario.
+Click & Collect, Sabana, Ventas Giftcard y Descuento Funcionario.
 
 ## Estructura
 
@@ -115,6 +115,7 @@ marcado con `<<AQUI>>` y los valores de los binds. Al usuario solo se le muestra
 | Notas de Crédito | `SP_REPORTE_NOTA_CREDITO` | |
 | Click & Collect | `SP_REPORTE_CC` | Tiendas C&C en `constantes.TIENDAS_CC` |
 | Sábana | `SP_REPORTE_SABANA` | Solo Excel (tabla plana). Usa `REPORTUSER.EMPLOYEE_SABANA` si existe |
+| Ventas Giftcard | (nuevo) | Como la Sábana, solo documentos `00 GIFTCARD` y sin Folio, Unidades, IVA ni NETO. Excel (tabla plana) |
 | Clientes E-Receipt | `SP_REPORTE_CLI_ERECEIPT` | Excel (tabla plana) |
 | Self Checkout | `SP_REPORTE_SELFCHECKOUT` | Solo Excel (tabla plana) |
 | Descuento Funcionario | `SP_REPORTE_DESCUENTO_FUNC` | Solo aparece si existe `REPORTUSER.TKPY_DCTO_FUNCIONARIO` |

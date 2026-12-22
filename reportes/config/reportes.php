@@ -402,6 +402,28 @@ return array(
         ),
     ),
 
+    'ventas_giftcard' => array(
+        'titulo' => 'Ventas Giftcard', 'grupo' => 'Rep. Base', 'orden' => 29, 'activo' => true, 'tienda' => false,
+        'sql' => 'ventas_giftcard.sql',
+        'filtros' => array('SBS', 'TIENDAS', 'FECHA'),
+        'formato' => 'excel', 'orientacion' => 'L',
+        // Como la Sabana, solo documentos 00 GIFTCARD y sin Folio, Unidades, IVA ni NETO (no aplican a estas ventas)
+        'excel_plano' => true,
+        'columnas' => array(
+            array('campo' => 'NUM_TIENDA',        'titulo' => 'Num. Tienda',       'tipo' => 'numero',    'ancho' => 6),
+            array('campo' => 'NOMBRE_TIENDA',     'titulo' => 'Nombre Tienda',     'tipo' => 'texto',     'ancho' => 16),
+            array('campo' => 'TIPO_DOC',          'titulo' => 'Tipo Documento',    'tipo' => 'texto',     'ancho' => 12),
+            array('campo' => 'FECHA_HORA',        'titulo' => 'Fecha',             'tipo' => 'fechahora', 'ancho' => 13),
+            array('campo' => 'RUT_CLIENTE',       'titulo' => 'RUT Cliente',       'tipo' => 'texto',     'ancho' => 10),
+            array('campo' => 'NOMBRE_CLIENTE',    'titulo' => 'Nombre Cliente',    'tipo' => 'texto',     'ancho' => 14),
+            array('campo' => 'APELLIDO_CLIENTE',  'titulo' => 'Apellido Cliente',  'tipo' => 'texto',     'ancho' => 14),
+            array('campo' => 'USERNAME',          'titulo' => 'UserName',          'tipo' => 'texto',     'ancho' => 11),
+            array('campo' => 'EMPLEADO',          'titulo' => 'Empleado',          'tipo' => 'texto',     'ancho' => 18),
+            array('campo' => 'RUT_EMPLEADO',      'titulo' => 'RUT Empleado',      'tipo' => 'texto',     'ancho' => 10),
+            array('campo' => 'TOTAL',             'titulo' => 'TOTAL',             'tipo' => 'moneda',    'ancho' => 10, 'total' => true),
+        ),
+    ),
+
     'clientes_ereceipt' => array(
         'titulo' => 'Clientes E-Receipt', 'grupo' => 'Rep. Base', 'orden' => 26, 'activo' => true, 'tienda' => true,
         'sql' => 'clientes_ereceipt.sql',

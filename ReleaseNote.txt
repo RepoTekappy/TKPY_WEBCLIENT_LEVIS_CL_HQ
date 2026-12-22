@@ -1,3 +1,7 @@
+Version 1.4 (22-12-2026)
+Reportes - nuevo reporte Ventas Giftcard (solo HQ): igual a la Sabana pero solo con los documentos 00 GIFTCARD, sin
+Folio, Unidades, IVA ni NETO porque estas ventas no los tienen. No incluye los retractos (01 GIFTCARD RETRACTO).
+
 Version 1.3 (18-12-2026)
 Reportes - Sabana y Self Checkout: el Folio vuelve a ir como texto en el Excel, igual que en VyV, para que BUSCARV
 siga funcionando contra las planillas de los usuarios (folio en texto).
