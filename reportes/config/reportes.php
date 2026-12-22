@@ -407,7 +407,8 @@ return array(
         'sql' => 'ventas_giftcard.sql',
         'filtros' => array('SBS', 'TIENDAS', 'FECHA'),
         'formato' => 'excel', 'orientacion' => 'L',
-        // Como la Sabana, solo documentos 00 GIFTCARD y sin Folio, Unidades, IVA ni NETO (no aplican a estas ventas)
+        // Como la Sabana, solo documentos 00 GIFTCARD y 01 GIFTCARD RETRACTO (en negativo), sin Folio, Unidades,
+        // IVA ni NETO (no aplican a estas ventas)
         'excel_plano' => true,
         'columnas' => array(
             array('campo' => 'NUM_TIENDA',        'titulo' => 'Num. Tienda',       'tipo' => 'numero',    'ancho' => 6),

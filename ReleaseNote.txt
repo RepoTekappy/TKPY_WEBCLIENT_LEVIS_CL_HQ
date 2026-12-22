@@ -1,3 +1,7 @@
+Version 1.6 (22-12-2026)
+Reportes - los retractos de giftcard (01 GIFTCARD RETRACTO) salen de la Sabana y pasan al reporte Ventas Giftcard, con
+el TOTAL en negativo.
+
 Version 1.5 (22-12-2026)
 Reportes - Sabana: ya no incluye las ventas de giftcard (00 GIFTCARD), que ahora van en el reporte Ventas Giftcard.
 
